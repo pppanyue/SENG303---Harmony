@@ -43,7 +43,7 @@ fun Navigation(navController: NavController, selectedItem: Int) {
     ) {
         Row(
             modifier = Modifier.background(MaterialTheme.colorScheme.primaryContainer, shape = MaterialTheme.shapes.large)
-                .padding(8.dp)
+                .padding(4.dp)
                 .wrapContentWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
