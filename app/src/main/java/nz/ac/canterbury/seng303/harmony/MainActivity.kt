@@ -19,6 +19,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import nz.ac.canterbury.seng303.harmony.components.Navigation
+import nz.ac.canterbury.seng303.harmony.screens.StartScreen
 
 import nz.ac.canterbury.seng303.harmony.ui.theme.HarmonyTheme
 
@@ -37,7 +38,13 @@ class MainActivity : ComponentActivity() {
 
                     Box(modifier = Modifier.padding(it)) {
 
-                        NavHost(navController = navController, startDestination = "Home") {
+                        NavHost(navController = navController, startDestination = "GetStarted") {
+                            composable("GetStarted") {
+                                StartScreen(navController = navController)
+                            }
+
+                            // TODO: register screen if profile storage is empty?
+
                             composable("Home") {
                                 Home(navController = navController)
                             }
