@@ -19,6 +19,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import nz.ac.canterbury.seng303.harmony.components.Navigation
+import nz.ac.canterbury.seng303.harmony.screens.StartScreen
 
 import nz.ac.canterbury.seng303.harmony.ui.theme.HarmonyTheme
 
@@ -36,8 +37,16 @@ class MainActivity : ComponentActivity() {
                 Scaffold {
 
                     Box(modifier = Modifier.padding(it)) {
+                        // TODO: right now it leads straight to get started, but eventually if a
+                        //  profile exists, then leads to the check in screen if the user has not
+                        //  checked in for the day, or the home page if they have
+                        NavHost(navController = navController, startDestination = "GetStarted") {
+                            composable("GetStarted") {
+                                StartScreen(navController = navController)
+                            }
 
-                        NavHost(navController = navController, startDestination = "Home") {
+                            // TODO: register screen if profile storage is empty?
+
                             composable("Home") {
                                 Home(navController = navController)
                             }
