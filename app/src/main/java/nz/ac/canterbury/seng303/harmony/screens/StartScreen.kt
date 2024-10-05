@@ -62,6 +62,8 @@ fun StartScreen(navController: NavController) {
             )
             Button(
                 onClick = {
+                    // TODO: right now it leads straight to home page, but eventually if no profile
+                    //  exists, then leads to the register screen
                     navController.navigate("Home")
                 },
                 shape = MaterialTheme.shapes.small.copy(CornerSize(15.dp)),

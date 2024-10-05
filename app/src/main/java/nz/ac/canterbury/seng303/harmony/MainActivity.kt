@@ -37,7 +37,9 @@ class MainActivity : ComponentActivity() {
                 Scaffold {
 
                     Box(modifier = Modifier.padding(it)) {
-
+                        // TODO: right now it leads straight to get started, but eventually if a
+                        //  profile exists, then leads to the check in screen if the user has not
+                        //  checked in for the day, or the home page if they have
                         NavHost(navController = navController, startDestination = "GetStarted") {
                             composable("GetStarted") {
                                 StartScreen(navController = navController)
