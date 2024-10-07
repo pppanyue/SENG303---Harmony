@@ -28,12 +28,10 @@
     <string name="sleep_duration_more_than_eight_hours">8+ hours</string>
 
     <!-- Drink amount -->
-    <string-array name="drink_amount">
-        <item>0ml</item>
-        <item>1000ml</item>
-        <item>2000ml</item>
-        <item>3000ml+</item>
-    </string-array>
+    <string name="drink_amount_0ml">0ml</string>
+    <string name="drink_amount_1000ml">1000ml</string>
+    <string name="drink_amount_2000ml">2000ml</string>
+    <string name="drink_amount_3000ml_plus">3000ml+</string>
 
     <!-- Start screen -->
     <string name="start_screen_welcome">Welcome</string>
