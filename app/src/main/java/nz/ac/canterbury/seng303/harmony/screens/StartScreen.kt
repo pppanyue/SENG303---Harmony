@@ -36,15 +36,14 @@ fun StartScreen(navController: NavController) {
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
             modifier = Modifier
                 .padding(16.dp, top = 0.dp, bottom = 0.dp)
         ) {
             Image(painter = painterResource(id = R.drawable.text_logo),
                 contentDescription = "Text Logo",
                 modifier = Modifier
-                    .padding(bottom = 25.dp)
-                    .size(250.dp)
+                    .padding(bottom = 0.dp)
+                    .size(300.dp)
             )
             Text(
                 text = "Welcome",
@@ -62,9 +61,7 @@ fun StartScreen(navController: NavController) {
             )
             Button(
                 onClick = {
-                    // TODO: right now it leads straight to home page, but eventually if no profile
-                    //  exists, then leads to the register screen
-                    navController.navigate("Home")
+                    navController.navigate("Register")
                 },
                 shape = MaterialTheme.shapes.small.copy(CornerSize(15.dp)),
                 modifier = Modifier
