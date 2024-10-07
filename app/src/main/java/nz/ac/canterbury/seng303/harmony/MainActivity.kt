@@ -20,6 +20,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import nz.ac.canterbury.seng303.harmony.components.Navigation
 import nz.ac.canterbury.seng303.harmony.screens.StartScreen
+import nz.ac.canterbury.seng303.harmony.screens.CalendarScreen
 
 import nz.ac.canterbury.seng303.harmony.ui.theme.HarmonyTheme
 
@@ -49,6 +50,9 @@ class MainActivity : ComponentActivity() {
 
                             composable("Home") {
                                 Home(navController = navController)
+                            }
+                            composable("Calendar"){
+                                CalendarScreen(navController = navController)
                             }
                         }
                     }

@@ -1,5 +1,6 @@
 package nz.ac.canterbury.seng303.harmony.components
 
+import CalendarScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,11 +39,17 @@ fun Navigation(navController: NavController, selectedItem: Int) {
     // TODO: When clicking button navigate to correct screen
 
     Box(
-        modifier = Modifier.fillMaxSize().padding(bottom = 16.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(bottom = 16.dp),
         contentAlignment = Alignment.BottomCenter,
     ) {
         Row(
-            modifier = Modifier.background(MaterialTheme.colorScheme.primaryContainer, shape = MaterialTheme.shapes.large)
+            modifier = Modifier
+                .background(
+                    MaterialTheme.colorScheme.primaryContainer,
+                    shape = MaterialTheme.shapes.large
+                )
                 .padding(4.dp)
                 .wrapContentWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly,
@@ -51,7 +58,8 @@ fun Navigation(navController: NavController, selectedItem: Int) {
 
             IconButton(
                 onClick = { selectedButton = 0 },
-                modifier = Modifier.size(60.dp)
+                modifier = Modifier
+                    .size(60.dp)
                     .clip(MaterialTheme.shapes.medium)
                     .background(
                         if (selectedButton == 0) MaterialTheme.colorScheme.primary
@@ -67,8 +75,10 @@ fun Navigation(navController: NavController, selectedItem: Int) {
             }
 
             IconButton(
-                onClick = { selectedButton = 1 },
-                modifier = Modifier.size(60.dp)
+                onClick = { selectedButton = 1
+                          navController.navigate("Calendar")},
+                modifier = Modifier
+                    .size(60.dp)
                     .clip(MaterialTheme.shapes.medium)
                     .background(
                         if (selectedButton == 1) MaterialTheme.colorScheme.primary
@@ -85,7 +95,8 @@ fun Navigation(navController: NavController, selectedItem: Int) {
 
             IconButton(
                 onClick = { selectedButton = 2 },
-                modifier = Modifier.size(60.dp)
+                modifier = Modifier
+                    .size(60.dp)
                     .clip(MaterialTheme.shapes.medium)
                     .background(
                         if (selectedButton == 2) MaterialTheme.colorScheme.primary
