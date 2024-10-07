@@ -1,3 +1,102 @@
+<!-- reference: https://developer.android.com/guide/topics/resources/string-resource -->
+
 <resources>
+    <!-- Global -->
     <string name="app_name">Harmony</string>
+    <string name="user_name_default">Guest</string>
+
+    <!-- Week abbreviations -->
+    <string name="week_abbr_mon">Mon</string>
+    <string name="week_abbr_tue">Tue</string>
+    <string name="week_abbr_wed">Wed</string>
+    <string name="week_abbr_thu">Thu</string>
+    <string name="week_abbr_fri">Fri</string>
+    <string name="week_abbr_sat">Sat</string>
+    <string name="week_abbr_sun">Sun</string>
+
+    <!-- Feelings -->
+    <string name="feelings_happy">Happy</string>
+    <string name="feelings_neutral">Neutral</string>
+    <string name="feelings_tired">Tired</string>
+    <string name="feelings_gloomy">Gloomy</string>
+    <string name="feelings_stressed">Stressed</string>
+
+    <!-- Sleep duration -->
+    <string name="sleep_duration_less_than_four_hours">&lt; 4 hours</string>
+    <string name="sleep_duration_four_to_six_hours">4–6 hours</string>
+    <string name="sleep_duration_six_to_eight_hours">6–8 hours</string>
+    <string name="sleep_duration_more_than_eight_hours">8+ hours</string>
+
+    <!-- Drink amount -->
+    <string name="drink_amount_0ml">0ml</string>
+    <string name="drink_amount_1000ml">1000ml</string>
+    <string name="drink_amount_2000ml">2000ml</string>
+    <string name="drink_amount_3000ml_plus">3000ml+</string>
+
+    <!-- Start screen -->
+    <string name="start_screen_welcome">Welcome</string>
+    <string name="start_screen_greeting">We&apos;re so excited to start this journey with you</string>
+    <string name="start_screen_start_button">Let&apos;s start</string>
+
+    <!-- Register screen -->
+    <string name="reg_screen_commence_word">Let&apos;s get started!</string>
+    <string name="reg_screen_name_prompt">To start it off, what should we call you?</string>
+    <string name="reg_screen_sleep_hour_prompt">How many hours do you want to sleep each night?</string>
+    <string name="reg_screen_sleep_hour_unit">hours per night</string>
+    <string name="reg_screen_task_prompt">What do you want to accomplish each day?</string>
+    <string name="reg_screen_task_hint">Try to keep the tasks so small actionable tasks that you could complete each day</string>
+    <string name="reg_screen_task_placeholder1">Exercise for 30 minutes</string>
+    <string name="reg_screen_task_placeholder2">Read 10 pages of a book</string>
+
+    <!-- Home screen -->
+    <string name="home_screen_greeting">Welcome back,</string>
+    <string name="home_screen_sleep_prompt">Need to catch some ZZZs?</string>
+    <string name="home_screen_sleep_info1">You averaged</string>
+    <string name="home_screen_sleep_info2">hours of sleep this week</string>
+    <string name="home_screen_task_placeholder">Tasks</string>
+    <string name="home_screen_relax_prompt">Need to de-stress?</string>
+    <string name="home_screen_relax_hint">Run through a guided breathing session</string>
+    <string name="home_screen_week_summary_prompt">How you&apos;ve been feeling this week?</string>
+
+    <!-- Calendar screen -->
+    <string name="calendar_screen_check_prompt">Check out your progress!</string>
+    <string name="calendar_screen_congratulation">Congratulations! You have a %1$d-day streak.</string>
+    <string name="calendar_screen_calendar_placeholder">Calendar</string>
+
+    <!-- Profile screen -->
+    <string name="profile_screen_adjust_prompt">adjust settings and preferences here</string>
+    <string name="profile_screen_todo_title">Your todo list</string>
+    <string name="profile_screen_todo_add_button">Add Task</string>
+    <string name="profile_screen_preference_link">Preferences</string>
+    <string name="profile_screen_notification_link">Notifications</string>
+    <string name="profile_screen_sleep_setting_link">Sleep Settings</string>
+
+    <!-- Notification settings screen -->
+    <string name="notification_setting_screen_title">Sleep Settings</string>
+    <string name="notification_setting_screen_toggle_prompt">Toggle notifications</string>
+    <string name="notification_setting_screen_check_in_Prompt">Daily check-in time</string>
+
+    <!-- Log screen -->
+    <string name="log_screen_title">Check In</string>
+    <string name="log_screen_feeling_prompt">How are you feeling today?</string>
+    <string name="log_screen_sleep_prompt">How well did you sleep?</string>
+    <string name="log_screen_drink_prompt">How much water did you drink?</string>
+    <string name="log_screen_task_prompt">What did you get done?</string>
+    <string name="log_screen_inspiration">Keep it up! You&apos;re dong great!</string>
+    <string name="log_screen_continue_button">Continue button</string>
+    <string name="log_screen_do_later_button">do it later</string>
+
+    <!-- Quotes -->
+    <!-- Feel free to edit them, or add your favorites -->
+    <string-array name="quotes">
+        <item>Success is not final, failure is not fatal: It is the courage to continue that counts.</item>
+        <item>Success is the sum of small efforts, repeated day in and day out.</item>
+        <item>The future depends on what you do today.</item>
+        <item>Consistency is what transforms average into excellence.</item>
+        <item>Don&apos;t watch the clock; do what it does. Keep going.</item>
+        <item>You don&apos;t have to be great to start, but you have to start to be great.</item>
+        <item>Success isn&apos;t just about what you accomplish in your life, it&apos;s about what you inspire others to do.</item>
+        <item>Dream big, start small, act now.</item>
+    </string-array>
+
 </resources>

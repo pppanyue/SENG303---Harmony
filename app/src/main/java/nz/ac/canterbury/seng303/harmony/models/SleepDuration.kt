@@ -1,15 +1,16 @@
 package nz.ac.canterbury.seng303.harmony.models
 
 import android.view.Display
+import nz.ac.canterbury.seng303.harmony.R
 
 enum class SleepDuration(
     val value: Int, // TODO: map the value of the slider to here
-    val displayName: String // TODO: use string resources to map the displayName
+    val displayName: String
 ) {
-    LESS_THAN_FOUR_HOURS(0, "< 4 hours"),
-    FOUR_TO_SIX_HOURS(1, "4-6 hours"),
-    SIX_TO_EIGHT_HOURS(2, "6-8 hours"),
-    MORE_THAN_EIGHT_HOURS(3, "8+ hours");
+    LESS_THAN_FOUR_HOURS(0, R.string.sleep_duration_less_than_four_hours.toString()),
+    FOUR_TO_SIX_HOURS(1, R.string.sleep_duration_four_to_six_hours.toString()),
+    SIX_TO_EIGHT_HOURS(2, R.string.sleep_duration_six_to_eight_hours.toString()),
+    MORE_THAN_EIGHT_HOURS(3, R.string.sleep_duration_more_than_eight_hours.toString());
 
     // TODO: how to check if the target duration is reached?
 

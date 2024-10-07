@@ -1,16 +1,17 @@
 package nz.ac.canterbury.seng303.harmony.models
 
 import android.view.Display
+import nz.ac.canterbury.seng303.harmony.R
 
 enum class Feeling(
     val value: Int, // TODO: map the value of the feeling to here
-    val displayName: String // TODO: use string resources to map the displayName
+    val displayName: String
 ) {
-    HAPPY(0, "Happy"),
-    NEUTRAL(1, "Neutral"),
-    TIRED(2, "Tired"),
-    GLOOMY(3, "Gloomy"),
-    STRESSED(4, "Stressed");
+    HAPPY(0, R.string.feelings_happy.toString()),
+    NEUTRAL(1, R.string.feelings_neutral.toString()),
+    TIRED(2, R.string.feelings_tired.toString()),
+    GLOOMY(3, R.string.feelings_gloomy.toString()),
+    STRESSED(4, R.string.feelings_stressed.toString());
 
     companion object {
         // find the corresponding enum by value
