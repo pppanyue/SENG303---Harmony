@@ -47,14 +47,14 @@ fun StartScreen(navController: NavController) {
                     .size(250.dp)
             )
             Text(
-                text = "Welcome",
+                text = R.string.start_screen_welcome.toString(),
                 style = MaterialTheme.typography.headlineSmall,
                 color = Color.Black,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 8.dp)
             )
             Text(
-                text = "We're so excited to start this journey with you",
+                text = R.string.start_screen_greeting.toString(),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Color.Black,
                 textAlign = TextAlign.Center,
@@ -73,7 +73,7 @@ fun StartScreen(navController: NavController) {
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
             ) {
                 Text(
-                    text = "Let's Start",
+                    text = R.string.start_screen_start_button.toString(),
                     color = Color.White
                 )
             }
