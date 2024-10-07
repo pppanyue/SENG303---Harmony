@@ -2,6 +2,7 @@ package nz.ac.canterbury.seng303.harmony
 
 import android.app.Application
 import kotlinx.coroutines.FlowPreview
+import nz.ac.canterbury.seng303.harmony.datastore.dataAccessModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 
@@ -13,8 +14,7 @@ class MainApplication: Application() {
 
         startKoin {
             androidContext(this@MainApplication)
-            // TODO: Add user view model in here
-
+            modules(dataAccessModule)
         }
     }
 }
