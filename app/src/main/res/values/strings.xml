@@ -1,3 +1,98 @@
+<!-- reference: https://developer.android.com/guide/topics/resources/string-resource -->
+
 <resources>
+    <!-- Global -->
     <string name="app_name">Harmony</string>
+    <string name="user_name_default">Guest</string>
+
+    <!-- Week abbreviations -->
+    <string-array name="week_abbr">
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+        <item>Sat</item>
+        <item>Sun</item>
+    </string-array>
+
+    <!-- Feelings -->
+    <string-array name="feelings">
+        <item>Happy</item>
+        <item>Neutral</item>
+        <item>Tired</item>
+        <item>Gloomy</item>
+        <item>Stressed</item>
+    </string-array>
+
+    <!-- Sleep hours -->
+    <string-array name="sleep_hours">
+        <item>&lt; 4 hours</item>
+        <item>4–6 hours</item>
+        <item>6–8 hours</item>
+        <item>8+ hours</item>
+    </string-array>
+
+    <!-- Drink amount -->
+    <string-array name="drink_amount">
+        <item>0ml</item>
+        <item>1000ml</item>
+        <item>2000ml</item>
+        <item>3000ml+</item>
+    </string-array>
+
+    <!-- Start screen -->
+    <string name="start_screen_welcome">Welcome</string>
+    <string name="start_screen_greeting">We\'re so excited to start this journey with you</string>
+    <string name="start_screen_start_button">Let\'s start</string>
+
+    <!-- Register screen -->
+    <string name="reg_screen_commence_word">Let\'s get started!</string>
+    <string name="reg_screen_name_prompt">To start it off, what should we call you?</string>
+    <string name="reg_screen_sleep_hour_prompt">How many hours do you want to sleep each night?</string>
+    <string name="reg_screen_sleep_hour_unit">hours per night</string>
+    <string name="reg_screen_task_prompt">What do you want to accomplish each day?</string>
+    <string name="reg_screen_task_hint">Try to keep the tasks so small actionable tasks that you could complete each day</string>
+    <string name="reg_screen_task_placeholder1">Exercise for 30 minutes</string>
+    <string name="reg_screen_task_placeholder2">Read 10 pages of a book</string>
+
+    <!-- Home screen -->
+    <string name="home_screen_greeting">Welcome back,</string>
+    <string name="home_screen_sleep_prompt">Need to catch some ZZZs?</string>
+    <string name="home_screen_sleep_info1">You averaged</string>
+    <string name="home_screen_sleep_info2">hours of sleep this week</string>
+    <string name="home_screen_task_placeholder">Tasks</string>
+    <string name="home_screen_relax_prompt">Need to de-stress?</string>
+    <string name="home_screen_relax_hint">Run through a guided breathing session</string>
+    <string name="home_screen_week_summary_prompt">How you\'ve been feeling this week?</string>
+
+    <!-- Calendar screen -->
+    <string name="calendar_screen_check_prompt">Check out your progress!</string>
+    <string name="calendar_screen_congratulation">Congratulations! You have a %1$d-day streak.</string>
+    <string name="calendar_screen_calendar_placeholder">Calendar</string>
+
+    <!-- Profile screen -->
+    <string name="profile_screen_adjust_prompt">adjust settings and preferences here</string>
+    <string name="profile_screen_todo_title">Your todo list</string>
+    <string name="profile_screen_todo_add_button">Add Task</string>
+    <string name="profile_screen_preference_link">Preferences</string>
+    <string name="profile_screen_notification_link">Notifications</string>
+    <string name="profile_screen_sleep_setting_link">Sleep Settings</string>
+
+    <!-- Notification settings screen -->
+    <string name="notification_setting_screen_title">Sleep Settings</string>
+    <string name="notification_setting_screen_toggle_prompt">Toggle notifications</string>
+    <string name="notification_setting_screen_check_in_Prompt">Daily check-in time</string>
+
+    <!-- Log screen -->
+    <string name="log_screen_title">Check In</string>
+    <string name="log_screen_feeling_prompt">How are you feeling today?</string>
+    <string name="log_screen_sleep_prompt">How well did you sleep?</string>
+    <string name="log_screen_drink_prompt">How much water did you drink?</string>
+    <string name="log_screen_task_prompt">What did you get done?</string>
+    <string name="log_screen_inspiration">Keep it up! You\'re dong great!</string>
+    <string name="log_screen_continue_button">Continue button</string>
+    <string name="log_screen_do_later_button">do it later</string>
+
+
 </resources>
