@@ -35,11 +35,11 @@
 
     <!-- Start screen -->
     <string name="start_screen_welcome">Welcome</string>
-    <string name="start_screen_greeting">We\'re so excited to start this journey with you</string>
-    <string name="start_screen_start_button">Let\'s start</string>
+    <string name="start_screen_greeting">We&apos;re so excited to start this journey with you</string>
+    <string name="start_screen_start_button">Let&apos;s start</string>
 
     <!-- Register screen -->
-    <string name="reg_screen_commence_word">Let\'s get started!</string>
+    <string name="reg_screen_commence_word">Let&apos;s get started!</string>
     <string name="reg_screen_name_prompt">To start it off, what should we call you?</string>
     <string name="reg_screen_sleep_hour_prompt">How many hours do you want to sleep each night?</string>
     <string name="reg_screen_sleep_hour_unit">hours per night</string>
@@ -56,7 +56,7 @@
     <string name="home_screen_task_placeholder">Tasks</string>
     <string name="home_screen_relax_prompt">Need to de-stress?</string>
     <string name="home_screen_relax_hint">Run through a guided breathing session</string>
-    <string name="home_screen_week_summary_prompt">How you\'ve been feeling this week?</string>
+    <string name="home_screen_week_summary_prompt">How you&apos;ve been feeling this week?</string>
 
     <!-- Calendar screen -->
     <string name="calendar_screen_check_prompt">Check out your progress!</string>
@@ -82,9 +82,21 @@
     <string name="log_screen_sleep_prompt">How well did you sleep?</string>
     <string name="log_screen_drink_prompt">How much water did you drink?</string>
     <string name="log_screen_task_prompt">What did you get done?</string>
-    <string name="log_screen_inspiration">Keep it up! You\'re dong great!</string>
+    <string name="log_screen_inspiration">Keep it up! You&apos;re dong great!</string>
     <string name="log_screen_continue_button">Continue button</string>
     <string name="log_screen_do_later_button">do it later</string>
 
+    <!-- Quotes -->
+    <!-- Feel free to edit them, or add your favorites -->
+    <string-array name="quotes">
+        <item>Success is not final, failure is not fatal: It is the courage to continue that counts.</item>
+        <item>Success is the sum of small efforts, repeated day in and day out.</item>
+        <item>The future depends on what you do today.</item>
+        <item>Consistency is what transforms average into excellence.</item>
+        <item>Don&apos;t watch the clock; do what it does. Keep going.</item>
+        <item>You don&apos;t have to be great to start, but you have to start to be great.</item>
+        <item>Success isn&apos;t just about what you accomplish in your life, it&apos;s about what you inspire others to do.</item>
+        <item>Dream big, start small, act now.</item>
+    </string-array>
 
 </resources>
