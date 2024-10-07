@@ -1,6 +1,6 @@
 package nz.ac.canterbury.seng303.harmony.components
 
-import CalendarScreen
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -57,7 +57,8 @@ fun Navigation(navController: NavController, selectedItem: Int) {
         ) {
 
             IconButton(
-                onClick = { selectedButton = 0 },
+                onClick = { selectedButton = 0
+                    navController.navigate("Home")},
                 modifier = Modifier
                     .size(60.dp)
                     .clip(MaterialTheme.shapes.medium)
@@ -94,7 +95,8 @@ fun Navigation(navController: NavController, selectedItem: Int) {
             }
 
             IconButton(
-                onClick = { selectedButton = 2 },
+                onClick = { selectedButton = 2
+                    navController.navigate("Profile")},
                 modifier = Modifier
                     .size(60.dp)
                     .clip(MaterialTheme.shapes.medium)

@@ -21,6 +21,8 @@ import androidx.navigation.compose.rememberNavController
 import nz.ac.canterbury.seng303.harmony.components.Navigation
 import nz.ac.canterbury.seng303.harmony.screens.StartScreen
 import nz.ac.canterbury.seng303.harmony.screens.CalendarScreen
+import nz.ac.canterbury.seng303.harmony.screens.HomeScreen
+import nz.ac.canterbury.seng303.harmony.screens.ProfileScreen
 
 import nz.ac.canterbury.seng303.harmony.ui.theme.HarmonyTheme
 
@@ -49,10 +51,13 @@ class MainActivity : ComponentActivity() {
                             // TODO: register screen if profile storage is empty?
 
                             composable("Home") {
-                                Home(navController = navController)
+                                HomeScreen(navController = navController)
                             }
                             composable("Calendar"){
                                 CalendarScreen(navController = navController)
+                            }
+                            composable("Profile"){
+                                ProfileScreen(navController = navController)
                             }
                         }
                     }
@@ -62,16 +67,3 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-
-@Composable
-fun Home(navController: NavController) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-            .background(MaterialTheme.colorScheme.background)
-    ) {
-        Text("This is content")
-    }
-    Navigation(navController = navController, 0)
-}
