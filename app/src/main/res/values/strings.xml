@@ -6,32 +6,26 @@
     <string name="user_name_default">Guest</string>
 
     <!-- Week abbreviations -->
-    <string-array name="week_abbr">
-        <item>Mon</item>
-        <item>Tue</item>
-        <item>Wed</item>
-        <item>Thu</item>
-        <item>Fri</item>
-        <item>Sat</item>
-        <item>Sun</item>
-    </string-array>
+    <string name="week_abbr_mon">Mon</string>
+    <string name="week_abbr_tue">Tue</string>
+    <string name="week_abbr_wed">Wed</string>
+    <string name="week_abbr_thu">Thu</string>
+    <string name="week_abbr_fri">Fri</string>
+    <string name="week_abbr_sat">Sat</string>
+    <string name="week_abbr_sun">Sun</string>
 
     <!-- Feelings -->
-    <string-array name="feelings">
-        <item>Happy</item>
-        <item>Neutral</item>
-        <item>Tired</item>
-        <item>Gloomy</item>
-        <item>Stressed</item>
-    </string-array>
+    <string name="feelings_happy">Happy</string>
+    <string name="feelings_neutral">Neutral</string>
+    <string name="feelings_tired">Tired</string>
+    <string name="feelings_gloomy">Gloomy</string>
+    <string name="feelings_stressed">Stressed</string>
 
-    <!-- Sleep hours -->
-    <string-array name="sleep_hours">
-        <item>&lt; 4 hours</item>
-        <item>4–6 hours</item>
-        <item>6–8 hours</item>
-        <item>8+ hours</item>
-    </string-array>
+    <!-- Sleep duration -->
+    <string name="sleep_duration_less_than_four_hours">&lt; 4 hours</string>
+    <string name="sleep_duration_four_to_six_hours">4–6 hours</string>
+    <string name="sleep_duration_six_to_eight_hours">6–8 hours</string>
+    <string name="sleep_duration_more_than_eight_hours">8+ hours</string>
 
     <!-- Drink amount -->
     <string-array name="drink_amount">
