@@ -50,7 +50,7 @@ import nz.ac.canterbury.seng303.harmony.viewmodel.CreateProfileViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun RegisterScreen(navController: NavController, createProfileFn: (String, Float, List<Task>) -> Unit) {
+fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, List<Task>) -> Unit) {
 
     val createProfileViewModel: CreateProfileViewModel = viewModel()
 
@@ -67,8 +67,9 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Float
         val newNameError = name.isBlank()
         val newSleepInputError = (sleepHours.isEmpty() && sleepMinutes.isEmpty())
         if(!newSleepInputError) {
-            val newSleepDuration = sleepHours.toInt() + (sleepMinutes.toInt() / 60f)
-            val newSleepError =  newSleepDuration < 1
+            // unit: minutes
+            val newSleepDuration = sleepHours.toInt() * 60 + sleepMinutes.toInt()
+            val newSleepError =  sleepMinutes.toInt() >= 60 || newSleepDuration == 0
 
             val newTasksError = tasks.filter { it.description.isNotBlank() }.size < 2
             nameError = newNameError
