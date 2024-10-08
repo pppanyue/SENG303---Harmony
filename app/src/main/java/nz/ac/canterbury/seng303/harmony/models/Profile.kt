@@ -13,7 +13,7 @@ data class Profile(
     }
 
     override fun getIdentifier(): Int {
-        return id;
+        return id
     }
 
 }

@@ -2,20 +2,17 @@ package nz.ac.canterbury.seng303.harmony.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CornerSize
@@ -26,15 +23,12 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -73,7 +67,7 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Float
         val newNameError = name.isBlank()
         val newSleepInputError = (sleepHours.isEmpty() && sleepMinutes.isEmpty())
         if(!newSleepInputError) {
-            val newSleepDuration = sleepHours.toInt() + (sleepMinutes.toInt() / 60f);
+            val newSleepDuration = sleepHours.toInt() + (sleepMinutes.toInt() / 60f)
             val newSleepError =  newSleepDuration < 1
 
             val newTasksError = tasks.filter { it.description.isNotBlank() }.size < 2
@@ -86,7 +80,7 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Float
                 navController.navigate("Home")
             }
         } else {
-            sleepError = true;
+            sleepError = true
         }
 
     }
