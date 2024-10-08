@@ -16,6 +16,7 @@ import androidx.navigation.compose.rememberNavController
 import nz.ac.canterbury.seng303.harmony.screens.StartScreen
 import nz.ac.canterbury.seng303.harmony.screens.CalendarScreen
 import nz.ac.canterbury.seng303.harmony.screens.HomeScreen
+import nz.ac.canterbury.seng303.harmony.screens.LogDayScreen
 import nz.ac.canterbury.seng303.harmony.screens.ProfileScreen
 import nz.ac.canterbury.seng303.harmony.screens.RegisterScreen
 import org.koin.androidx.viewmodel.ext.android.viewModel as koinViewModel
@@ -67,6 +68,9 @@ class MainActivity : ComponentActivity() {
                             }
                             composable("Profile"){
                                 ProfileScreen(navController = navController)
+                            }
+                            composable("LogDay"){
+                                LogDayScreen(navController = navController)
                             }
                         }
                     }
