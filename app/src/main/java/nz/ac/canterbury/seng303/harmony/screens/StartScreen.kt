@@ -1,7 +1,6 @@
 package nz.ac.canterbury.seng303.harmony.screens
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,7 +24,6 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import nz.ac.canterbury.seng303.harmony.R
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StartScreen(navController: NavController) {
     Box(
@@ -36,37 +33,34 @@ fun StartScreen(navController: NavController) {
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
             modifier = Modifier
                 .padding(16.dp, top = 0.dp, bottom = 0.dp)
         ) {
             Image(painter = painterResource(id = R.drawable.text_logo),
                 contentDescription = "Text Logo",
                 modifier = Modifier
-                    .padding(bottom = 25.dp)
-                    .size(250.dp)
+                    .padding(bottom = 0.dp)
+                    .size(300.dp)
             )
             Text(
                 text = "Welcome",
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.headlineLarge,
                 color = Color.Black,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 8.dp)
             )
             Text(
                 text = "We're so excited to start this journey with you",
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyLarge,
                 color = Color.Black,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(bottom = 100.dp)
             )
             Button(
                 onClick = {
-                    // TODO: right now it leads straight to home page, but eventually if no profile
-                    //  exists, then leads to the register screen
-                    navController.navigate("Home")
+                    navController.navigate("Register")
                 },
-                shape = MaterialTheme.shapes.small.copy(CornerSize(15.dp)),
+                shape = MaterialTheme.shapes.small.copy(CornerSize(8.dp)),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 60.dp),
