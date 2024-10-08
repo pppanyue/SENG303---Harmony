@@ -54,8 +54,8 @@ class MainActivity : ComponentActivity() {
 
                             composable("Register") {
                                 RegisterScreen(navController = navController,
-                                    createProfileFn = {name, sleepDuration, tasks ->
-                                        profileViewModel.createProfile(name, sleepDuration, tasks)
+                                    createProfileFn = {name, targetSleepDuration, tasks ->
+                                        profileViewModel.createProfile(name, targetSleepDuration, tasks)
                                     },)
                             }
 
