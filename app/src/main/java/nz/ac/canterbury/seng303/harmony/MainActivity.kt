@@ -61,7 +61,11 @@ class MainActivity : ComponentActivity() {
                                 CalendarScreen(navController = navController)
                             }
                             composable("Profile"){
-                                ProfileScreen(navController = navController)
+                                profile?.let { prof ->
+                                    ProfileScreen(navController = navController,
+                                        prof
+                                    )
+                                }
                             }
                         }
                     }
