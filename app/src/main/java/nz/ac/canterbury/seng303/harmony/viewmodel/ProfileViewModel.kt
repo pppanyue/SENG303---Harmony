@@ -9,8 +9,9 @@ import kotlinx.coroutines.flow.map
 import nz.ac.canterbury.seng303.harmony.datastore.Storage
 import nz.ac.canterbury.seng303.harmony.models.Profile
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import nz.ac.canterbury.seng303.harmony.models.Task
+import kotlin.random.Random
 
 class ProfileViewModel(private val profileStorage: Storage<Profile>) : ViewModel() {
     private val _profile = MutableStateFlow<Profile?>(null)
@@ -23,19 +24,14 @@ class ProfileViewModel(private val profileStorage: Storage<Profile>) : ViewModel
             .collect {_profile.emit(it)}
     }
 
-    // TODO: if register has been created, this can be removed (main purpose was to check that if a
-    //  profile existed, then it will load the home page instead)
-    fun loadDefaultProfileIfNoneExist() = viewModelScope.launch {
-        val currentProfiles = profileStorage.getAll().first()
-        if (currentProfiles.isEmpty()) {
-            Log.d("PROFILE_VIEW_MODEL", "Inserting default profile...")
-            val defaultProfile = Profile.create("John Doe", 8, listOf())
-            profileStorage.insert(defaultProfile)
-                .catch { Log.w("PROFILE_VIEW_MODEL", "Could not insert default profile") }
-                .collect {
-                    Log.d("PROFILE_VIEW_MODEL", "Default profile inserted successfully")
-                    _profile.emit(defaultProfile)
-                }
-        }
+    fun createProfile(name: String, sleepDuration: Float, tasks: List<Task>) = viewModelScope.launch {
+        val profile = Profile(
+            id = Random.nextInt(0, Int.MAX_VALUE),
+            name = name,
+            targetSleepDuration = sleepDuration,
+            targetTasks = tasks,
+        )
+        profileStorage.insert(profile).catch { Log.e("PROFILE_VIEW_MODEL", "Could not insert profile") }
+            .collect {}
     }
 }
