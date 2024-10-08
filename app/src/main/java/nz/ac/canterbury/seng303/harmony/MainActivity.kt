@@ -68,7 +68,8 @@ class MainActivity : ComponentActivity() {
                             composable("Profile"){
                                 profile?.let { prof ->
                                     ProfileScreen(navController = navController,
-                                        prof
+                                        prof,
+                                        profileViewModel
                                     )
                                 }
                             }

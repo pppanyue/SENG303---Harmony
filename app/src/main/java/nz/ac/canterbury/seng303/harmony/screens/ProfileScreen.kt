@@ -1,7 +1,11 @@
 package nz.ac.canterbury.seng303.harmony.screens
 
+import android.app.AlertDialog
 import android.hardware.lights.Light
+import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -9,31 +13,48 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CornerSize
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import nz.ac.canterbury.seng303.harmony.components.Navigation
 import nz.ac.canterbury.seng303.harmony.models.Profile
+import nz.ac.canterbury.seng303.harmony.models.Task
 import nz.ac.canterbury.seng303.harmony.ui.theme.*
+import nz.ac.canterbury.seng303.harmony.viewmodel.ProfileViewModel
 
 
 @Composable
-fun ProfileScreen(navController: NavController, profile: Profile) {
+fun ProfileScreen(navController: NavController, profile: Profile, profileViewModel: ProfileViewModel) {
+    var expandedTask by remember { mutableStateOf<Task?>(null) }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -83,30 +104,22 @@ fun ProfileScreen(navController: NavController, profile: Profile) {
                     } else {
                         // TODO: if user has todos, display them...
                         profile.targetTasks.forEach { task ->
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
+                            TaskItem(
+                                navController = navController,
+                                task = task,
+                                profileViewModel = profileViewModel,
+                                isExpanded = task == expandedTask,
+                                onExpandedChange = {
+                                    task -> expandedTask = if (expandedTask == task) null else task
+                                }
+                            )
+                            Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(vertical = 8.dp)
-                            ) {
-                                val checkedState = remember { mutableStateOf(task.isDone) }
-
-                                Checkbox(
-                                    checked = checkedState.value,
-                                    onCheckedChange = {
-                                        checkedState.value = it
-                                        // TODO: change the value of the task's isDone
-                                    }
-                                )
-                                Text(
-                                    text = task.description,
-                                    modifier = Modifier
-                                        .padding(start = 8.dp),
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    color = Black
-                                )
-
-                            }
+                                    .padding(8.dp)
+                                    .height(2.dp)
+                                    .border(BorderStroke(3.dp, Gray))
+                            )
                         }
 
                     }
@@ -163,4 +176,107 @@ fun ProfileScreen(navController: NavController, profile: Profile) {
         }
     }
     Navigation(navController = navController, 2)
+}
+
+@Composable
+fun TaskItem(
+    navController: NavController,
+    task: Task,
+    profileViewModel: ProfileViewModel,
+    isExpanded: Boolean,
+    onExpandedChange: (Task) -> Unit
+) {
+    val context = LocalContext.current
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(8.dp)
+            .clickable {
+                onExpandedChange(task)
+            }
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+        ) {
+            Text(
+                text = task.description,
+                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 16.dp)
+            )
+
+            if (isExpanded) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    // Tick Button to tick the task as being done for the day
+                    Box(
+                        modifier = Modifier
+                            .background(Rose, shape = RoundedCornerShape(25.dp))
+                            .padding(horizontal = 16.dp, vertical = 4.dp)
+                    ) {
+                        IconButton(onClick = { task.isDone = !task.isDone }) {
+                            Icon(
+                                imageVector = Icons.Outlined.Check,
+                                contentDescription = "Tick",
+                                tint = White
+                            )
+                        }
+                    }
+
+                    // Edit button to edit the task description
+                    Box(
+                        modifier = Modifier
+                            .background(Rose, shape = RoundedCornerShape(25.dp))
+                            .padding(horizontal = 16.dp, vertical = 4.dp)
+                    ) {
+                        IconButton(onClick = { /* TODO: make editing feature */ }) {
+                            Icon(
+                                imageVector = Icons.Outlined.Edit,
+                                contentDescription = "Tick",
+                                tint = White
+                            )
+                        }
+                    }
+
+                    // Delete button to delete a task
+                    Box(
+                        modifier = Modifier
+                            .background(Rose, shape = RoundedCornerShape(25.dp))
+                            .padding(horizontal = 16.dp, vertical = 4.dp)
+                    ) {
+                        IconButton(onClick = {
+                            val builder = AlertDialog.Builder(context)
+                            builder.setMessage("Delete task: \"${task.description}\"?")
+                                .setCancelable(false)
+                                .setPositiveButton("Delete") { dialog, _ ->
+                                    profileViewModel.deleteTask(task)
+                                    Toast.makeText(context, "Deleted task: \"${task.description}\"", Toast.LENGTH_SHORT).show()
+                                    dialog.dismiss()
+                                    navController.navigate("Profile")
+                                }
+                                .setNegativeButton("Cancel") { dialog, _ ->
+                                    dialog.dismiss()
+                                }
+                            val alert = builder.create()
+                            alert.show()
+                        }) {
+                            Icon(
+                                imageVector = Icons.Outlined.Delete,
+                                contentDescription = "Tick",
+                                tint = White
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

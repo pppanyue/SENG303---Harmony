@@ -24,7 +24,7 @@ class ProfileViewModel(private val profileStorage: Storage<Profile>) : ViewModel
             .collect {_profile.emit(it)}
     }
 
-    fun createProfile(name: String, sleepDuration: Float, tasks: List<Task>) = viewModelScope.launch {
+    fun createProfile(name: String, sleepDuration: Float, tasks: MutableList<Task>) = viewModelScope.launch {
         val profile = Profile(
             id = Random.nextInt(0, Int.MAX_VALUE),
             name = name,
@@ -33,5 +33,20 @@ class ProfileViewModel(private val profileStorage: Storage<Profile>) : ViewModel
         )
         profileStorage.insert(profile).catch { Log.e("PROFILE_VIEW_MODEL", "Could not insert profile") }
             .collect {}
+    }
+
+    fun updateProfile(id: Int, updatedProfile: Profile) = viewModelScope.launch {
+        profileStorage.edit(id, updatedProfile)
+            .catch { Log.e("PROFILE_VIEW_MODEL", "Could not update profile") }
+            .collect {}
+    }
+
+    fun deleteTask(task: Task) {
+        val currentProfile = _profile.value
+        if (currentProfile != null) {
+            currentProfile.removeTask(task)
+
+            updateProfile(currentProfile.getIdentifier(), currentProfile)
+        }
     }
 }
