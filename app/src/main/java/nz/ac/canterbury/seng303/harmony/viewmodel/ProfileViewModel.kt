@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.map
 import nz.ac.canterbury.seng303.harmony.datastore.Storage
 import nz.ac.canterbury.seng303.harmony.models.Profile
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import nz.ac.canterbury.seng303.harmony.models.Task
 import kotlin.random.Random
