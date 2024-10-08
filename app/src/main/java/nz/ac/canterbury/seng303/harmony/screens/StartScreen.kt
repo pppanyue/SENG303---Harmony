@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,7 +24,6 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import nz.ac.canterbury.seng303.harmony.R
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StartScreen(navController: NavController) {
     Box(
@@ -62,7 +60,7 @@ fun StartScreen(navController: NavController) {
                 onClick = {
                     navController.navigate("Register")
                 },
-                shape = MaterialTheme.shapes.small.copy(CornerSize(15.dp)),
+                shape = MaterialTheme.shapes.small.copy(CornerSize(8.dp)),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 60.dp),

@@ -17,6 +17,7 @@ import nz.ac.canterbury.seng303.harmony.screens.StartScreen
 import nz.ac.canterbury.seng303.harmony.screens.CalendarScreen
 import nz.ac.canterbury.seng303.harmony.screens.HomeScreen
 import nz.ac.canterbury.seng303.harmony.screens.ProfileScreen
+import nz.ac.canterbury.seng303.harmony.screens.RegisterScreen
 import org.koin.androidx.viewmodel.ext.android.viewModel as koinViewModel
 
 import nz.ac.canterbury.seng303.harmony.ui.theme.HarmonyTheme
@@ -30,7 +31,6 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // this is temporary to check that if a profile exists, then it will load the home page instead
-        profileViewModel.loadDefaultProfileIfNoneExist()
         profileViewModel.getProfile() // Updates the _profile
 
         setContent {
@@ -52,7 +52,12 @@ class MainActivity : ComponentActivity() {
                                 StartScreen(navController = navController)
                             }
 
-                            // TODO: register screen if profile storage is empty?
+                            composable("Register") {
+                                RegisterScreen(navController = navController,
+                                    createProfileFn = {name, sleepDuration, tasks ->
+                                        profileViewModel.createProfile(name, sleepDuration, tasks)
+                                    },)
+                            }
 
                             composable("Home") {
                                 HomeScreen(navController = navController)
