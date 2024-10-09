@@ -187,6 +187,7 @@ fun TaskItem(
     onExpandedChange: (Task) -> Unit
 ) {
     val context = LocalContext.current
+    var isEnabled by remember { mutableStateOf(!task.isDone) }
 
     Box(
         modifier = Modifier
@@ -219,10 +220,15 @@ fun TaskItem(
                     // Tick Button to tick the task as being done for the day
                     Box(
                         modifier = Modifier
-                            .background(Rose, shape = RoundedCornerShape(25.dp))
+                            .background(if (isEnabled) Rose else Gray, shape = RoundedCornerShape(25.dp))
                             .padding(horizontal = 16.dp, vertical = 4.dp)
                     ) {
-                        IconButton(onClick = { task.isDone = !task.isDone }) {
+                        IconButton(onClick = {
+                            task.isDone = !task.isDone
+                            isEnabled = false
+                        },
+                        enabled = isEnabled
+                        ) {
                             Icon(
                                 imageVector = Icons.Outlined.Check,
                                 contentDescription = "Tick",
