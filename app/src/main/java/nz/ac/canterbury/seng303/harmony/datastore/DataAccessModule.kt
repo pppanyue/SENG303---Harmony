@@ -8,17 +8,20 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.FlowPreview
+import nz.ac.canterbury.seng303.harmony.models.AppSetting
 import nz.ac.canterbury.seng303.harmony.models.Profile
+import nz.ac.canterbury.seng303.harmony.viewmodel.SystemViewModel
 import nz.ac.canterbury.seng303.harmony.viewmodel.ProfileViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
+import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "profile_data")
 
 @FlowPreview
 val dataAccessModule = module {
-    single<Storage<Profile>> {
+    single<Storage<Profile>>(named("profile")) {
         PersistentStorage(
             gson = get(),
             type = object: TypeToken<List<Profile>>(){}.type,
@@ -27,11 +30,26 @@ val dataAccessModule = module {
         )
     }
 
+    single<Storage<AppSetting>>(named("appSettings")) {
+        PersistentStorage(
+            gson = get(),
+            type = object : TypeToken<List<AppSetting>>() {}.type,
+            preferenceKey = stringPreferencesKey("appSettings"),
+            dataStore = androidContext().dataStore
+        )
+    }
+
+
     single { Gson() }
 
     viewModel {
         ProfileViewModel(
-            profileStorage = get()
+            profileStorage = get(named("profile"))
+        )
+    }
+    viewModel {
+        SystemViewModel(
+            appSettingsStorage = get(named("appSettings"))
         )
     }
 }
