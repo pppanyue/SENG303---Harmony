@@ -193,7 +193,7 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
                 color = Rose,
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier
-                    .padding(top = 75.dp, bottom = 8.dp)
+                    .padding(top = 25.dp, bottom = 8.dp)
                     .clickable(
                         onClick = {}
                     )
