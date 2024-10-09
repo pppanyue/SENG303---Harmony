@@ -13,60 +13,25 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextAlign
 import androidx.navigation.NavController
 import nz.ac.canterbury.seng303.harmony.components.Navigation
-import nz.ac.canterbury.seng303.harmony.models.DailyLog
-import nz.ac.canterbury.seng303.harmony.models.DrinkAmount
-import nz.ac.canterbury.seng303.harmony.models.Feeling
-import nz.ac.canterbury.seng303.harmony.models.SleepDuration
-import nz.ac.canterbury.seng303.harmony.models.Task
+import nz.ac.canterbury.seng303.harmony.viewmodel.DailyLogViewModel
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CalendarScreen(navController: NavController) {
+fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogViewModel) {
     var currentMonth by remember { mutableStateOf(LocalDate.now()) }
     var selectedDate by remember { mutableStateOf<LocalDate?>(null) } // Track selected date
-    var selectedLog by remember { mutableStateOf<DailyLog?>(null) } // Store the selected log
+    val allLogs by dailyLogViewModel.allLogs.collectAsState()
 
     val daysInMonth = currentMonth.lengthOfMonth()
     val firstDayOfMonth = currentMonth.withDayOfMonth(1)
     val startDayOfWeek = firstDayOfMonth.dayOfWeek.value % 7 // Adjust for Sunday as 0
-
-    // Function to retrieve a log for a specific date (replace with real data retrieval)
-    fun getLogForDate(date: LocalDate): DailyLog? {
-        // Mock log data for demonstration (replace with real data lookup)
-        val mockLogs = mapOf(
-            LocalDate.now().minusDays(1) to DailyLog.create(
-                id = 1,
-                date = LocalDate.now().minusDays(1),
-                feeling = Feeling.HAPPY,
-                sleepDuration = SleepDuration.SIX_TO_EIGHT_HOURS,
-                drinkAmount = DrinkAmount.TWO_LITERS,
-                tasks = listOf(
-                    Task.create("Finish report", true),
-                    Task.create("Go for a walk", false)
-                )
-            ),
-            LocalDate.now() to DailyLog.create(
-                id = 2,
-                date = LocalDate.now(),
-                feeling = Feeling.NEUTRAL,
-                sleepDuration = SleepDuration.FOUR_TO_SIX_HOURS,
-                drinkAmount = DrinkAmount.ONE_LITERS,
-                tasks = listOf(
-                    Task.create("Complete homework", false),
-                    Task.create("Clean the house", true)
-                )
-            )
-        )
-        return mockLogs[date]
-    }
 
     Column(
         modifier = Modifier
@@ -135,8 +100,7 @@ fun CalendarScreen(navController: NavController) {
                                     .border(1.dp, MaterialTheme.colorScheme.onSurface, shape = RoundedCornerShape(8.dp))
                                     .clip(RoundedCornerShape(8.dp))
                                     .clickable {
-                                        selectedDate = dateForBox // Set selected date
-                                        selectedLog = getLogForDate(dateForBox) // Retrieve the log for the selected date
+                                        selectedDate = dateForBox
                                     }
                                     .background(
                                         if (selectedDate == dateForBox)
@@ -161,7 +125,8 @@ fun CalendarScreen(navController: NavController) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Display log corresponding to the selected date
+
+        // Display log for selected date
         selectedDate?.let { date ->
             Text(
                 text = "Selected Date: ${date.format(DateTimeFormatter.ofPattern("dd MMMM yyyy"))}",
@@ -169,8 +134,10 @@ fun CalendarScreen(navController: NavController) {
                 modifier = Modifier.padding(bottom = 8.dp)
             )
 
+            val selectedLog = allLogs.find { it.date == date }
+
             selectedLog?.let { log ->
-                // Display log information in a readable format
+                // Display log information
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -193,13 +160,25 @@ fun CalendarScreen(navController: NavController) {
                                 Text(text = task.description, style = MaterialTheme.typography.bodyMedium)
                                 Text(
                                     text = if (task.isDone) "Done" else "Not Done",
-                                    color = if (task.isDone) Color.Green else Color.Red,
+                                    color = if (task.isDone) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                                     style = MaterialTheme.typography.bodyMedium
                                 )
                             }
                         }
                     } else {
                         Text(text = "No tasks for today.", style = MaterialTheme.typography.bodyMedium)
+                    }
+
+                    // Delete button for the log
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Button(
+                        onClick = {
+                            dailyLogViewModel.deleteLog(log.id)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.error)
+                    ) {
+                        Text("Delete Log")
                     }
                 }
             } ?: run {
