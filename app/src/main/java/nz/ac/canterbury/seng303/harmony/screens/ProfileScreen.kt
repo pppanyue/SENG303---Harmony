@@ -1,9 +1,9 @@
 package nz.ac.canterbury.seng303.harmony.screens
 
 import android.app.AlertDialog
-import android.graphics.Color
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -30,7 +31,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,11 +39,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import nz.ac.canterbury.seng303.harmony.R
 import nz.ac.canterbury.seng303.harmony.components.Navigation
 import nz.ac.canterbury.seng303.harmony.models.Profile
 import nz.ac.canterbury.seng303.harmony.models.Task
@@ -67,17 +69,32 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
             modifier = Modifier
                 .padding(horizontal = 16.dp, vertical = 8.dp)
         ) {
-            Text(
-                text = profile.name + ",",
-                style = MaterialTheme.typography.titleLarge,
-                color = Rose,
-            )
-            Text(
-                text = "adjust settings and\n" +
-                        "preferences here",
-                style = MaterialTheme.typography.titleMedium,
-                color = Black,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(
+                        text = profile.name + ",",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = Rose,
+                    )
+                    Text(
+                        text = "adjust settings and\n" +
+                                "preferences here",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Black,
+                    )
+                }
+                Column {
+                    Image(painter = painterResource(id = R.drawable.logo),
+                        contentDescription = "Start Screen Image",
+                        modifier = Modifier
+                            .size(60.dp)
+                    )
+                }
+            }
             Text(
                 modifier = Modifier
                     .padding(top = 50.dp, bottom = 8.dp),
@@ -104,15 +121,15 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
                             color = Black,
                         )
                     } else {
-                        // TODO: if user has todos, display them...
                         profile.targetTasks.forEach { task ->
                             TaskItem(
                                 navController = navController,
                                 task = task,
                                 profileViewModel = profileViewModel,
+                                profile = profile,
                                 isExpanded = task == expandedTask,
                                 onExpandedChange = {
-                                    task -> expandedTask = if (expandedTask == task) null else task
+                                    currentTask -> expandedTask = if (expandedTask == currentTask) null else currentTask
                                 }
                             )
                             Box(
@@ -131,6 +148,7 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
                     ) {
                         Button(
                             onClick = {
+                                taskDescription = ""
                                 showDialog = true
                             },
                             modifier = Modifier.padding(8.dp),
@@ -143,25 +161,15 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
                             )
                         }
                         if (showDialog) {
-                            AlertDialog(
-                                onDismissRequest = { showDialog = false },
-                                title = { Text(text = "Add a New Task") },
-                                text = {
-                                    DescriptionBox(
-                                        input = taskDescription,
-                                        onInputChange = { description -> taskDescription = description }
-                                    )
-                                },
-                                confirmButton = {
-                                    Button(
-                                        onClick = {
-                                            showDialog = false
-                                            profile.targetTasks.add(Task.create(description = taskDescription, false))
-                                            profileViewModel.updateProfile(profile.getIdentifier(), profile)
-                                            taskDescription = ""
-                                        }
-                                    ) {
-                                        Text("Add")
+                            DescriptionDialog(
+                                initialDesc = taskDescription,
+                                onDismiss = { showDialog = false },
+                                onSubmit = { description ->
+                                    if (description.isNotEmpty()) {
+                                        profile.targetTasks.add(Task.create(description, false))
+                                        profileViewModel.updateProfile(profile.getIdentifier(), profile)
+                                        taskDescription = ""
+                                        showDialog = false
                                     }
                                 }
                             )
@@ -211,11 +219,14 @@ fun TaskItem(
     navController: NavController,
     task: Task,
     profileViewModel: ProfileViewModel,
+    profile: Profile,
     isExpanded: Boolean,
     onExpandedChange: (Task) -> Unit
 ) {
     val context = LocalContext.current
     var isEnabled by remember { mutableStateOf(!task.isDone) }
+    var showDialog by remember { mutableStateOf(false) }
+    val taskDescription by remember { mutableStateOf(task.description) }
 
     Box(
         modifier = Modifier
@@ -274,7 +285,9 @@ fun TaskItem(
                             .background(Rose, shape = RoundedCornerShape(25.dp))
                             .padding(horizontal = 16.dp, vertical = 4.dp)
                     ) {
-                        IconButton(onClick = { /* TODO: make editing feature */ }) {
+                        IconButton(onClick = {
+                            showDialog = true
+                        }) {
                             Icon(
                                 imageVector = Icons.Outlined.Edit,
                                 contentDescription = "Tick",
@@ -312,10 +325,49 @@ fun TaskItem(
                             )
                         }
                     }
+
+                    if (showDialog) {
+                        DescriptionDialog(
+                            initialDesc = taskDescription,
+                            onDismiss = { showDialog = false },
+                            onSubmit = { description ->
+                                if (description.isNotEmpty()) {
+                                    task.description = description
+                                    profileViewModel.updateProfile(profile.getIdentifier(), profile)
+                                    showDialog = false
+                                }
+                            }
+                        )
+                    }
                 }
             }
         }
     }
+}
+
+@Composable
+fun DescriptionDialog(initialDesc: String, onDismiss: () -> Unit, onSubmit: (String) -> Unit) {
+    var taskDescription by remember { mutableStateOf(initialDesc) }
+
+    AlertDialog(
+        onDismissRequest = { onDismiss() },
+        title = { Text(text = if (initialDesc.isEmpty()) "Add a New Task" else "Edit Task") },
+        text = {
+            DescriptionBox(
+                input = taskDescription,
+                onInputChange = { description -> taskDescription = description }
+            )
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    onSubmit(taskDescription.trim())
+                }
+            ) {
+                Text("Submit")
+            }
+        }
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
