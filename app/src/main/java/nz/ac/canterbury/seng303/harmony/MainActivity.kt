@@ -92,9 +92,6 @@ class MainActivity : ComponentActivity() {
         // load default settings when launch the app first time
         systemViewModel.loadDefaultSettings()
 
-        // load notification time from persistent storage
-        systemViewModel.loadNotificationSetting()
-
         // this is temporary to check that if a profile exists, then it will load the home page instead
         profileViewModel.getProfile() // Updates the _profile
 
