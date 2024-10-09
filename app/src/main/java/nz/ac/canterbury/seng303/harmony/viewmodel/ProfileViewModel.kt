@@ -24,7 +24,7 @@ class ProfileViewModel(private val profileStorage: Storage<Profile>) : ViewModel
             .collect {_profile.emit(it)}
     }
 
-    fun createProfile(name: String, sleepDuration: Float, tasks: MutableList<Task>) = viewModelScope.launch {
+    fun createProfile(name: String, sleepDuration: Int, tasks: MutableList<Task>) = viewModelScope.launch {
         val profile = Profile(
             id = Random.nextInt(0, Int.MAX_VALUE),
             name = name,

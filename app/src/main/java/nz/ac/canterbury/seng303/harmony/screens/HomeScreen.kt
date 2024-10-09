@@ -1,9 +1,11 @@
 package nz.ac.canterbury.seng303.harmony.screens
 
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,7 +23,14 @@ fun HomeScreen(navController: NavController) {
             .padding(16.dp)
             .background(MaterialTheme.colorScheme.background)
     ) {
-        Text("Home Screen")
+        Button(
+            onClick = {
+                navController.navigate("LogDay")
+            }
+        ){
+            Text("Log Day")
+        }
+
     }
     Navigation(navController = navController, 0)
 }

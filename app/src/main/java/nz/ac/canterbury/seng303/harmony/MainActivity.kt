@@ -16,6 +16,7 @@ import androidx.navigation.compose.rememberNavController
 import nz.ac.canterbury.seng303.harmony.screens.StartScreen
 import nz.ac.canterbury.seng303.harmony.screens.CalendarScreen
 import nz.ac.canterbury.seng303.harmony.screens.HomeScreen
+import nz.ac.canterbury.seng303.harmony.screens.LogDayScreen
 import nz.ac.canterbury.seng303.harmony.screens.ProfileScreen
 import nz.ac.canterbury.seng303.harmony.screens.RegisterScreen
 import org.koin.androidx.viewmodel.ext.android.viewModel as koinViewModel
@@ -54,8 +55,8 @@ class MainActivity : ComponentActivity() {
 
                             composable("Register") {
                                 RegisterScreen(navController = navController,
-                                    createProfileFn = {name, sleepDuration, tasks ->
-                                        profileViewModel.createProfile(name, sleepDuration, tasks)
+                                    createProfileFn = {name, targetSleepDuration, tasks ->
+                                        profileViewModel.createProfile(name, targetSleepDuration, tasks)
                                     },)
                             }
 
@@ -72,6 +73,9 @@ class MainActivity : ComponentActivity() {
                                         profileViewModel
                                     )
                                 }
+                            }
+                            composable("LogDay"){
+                                LogDayScreen(navController = navController)
                             }
                         }
                     }
