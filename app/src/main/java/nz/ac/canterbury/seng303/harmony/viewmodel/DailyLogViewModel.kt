@@ -21,6 +21,12 @@ class DailyLogViewModel : ViewModel() {
         _dailyLogs.value = _dailyLogs.value.filter { it.id != logId }
     }
 
+    fun updateLog(updatedLog: DailyLog) {
+        _dailyLogs.value = _dailyLogs.value.map { log ->
+            if (log.id == updatedLog.id) updatedLog else log
+        }
+    }
+
     // Initializes the list with some sample logs
     private fun initialDailyLogs(): List<DailyLog> {
         return listOf(
