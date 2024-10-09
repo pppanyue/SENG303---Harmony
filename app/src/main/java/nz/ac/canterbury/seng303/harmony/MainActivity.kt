@@ -15,6 +15,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -24,9 +25,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.core.app.ActivityCompat
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import nz.ac.canterbury.seng303.harmony.screens.StartScreen
 import nz.ac.canterbury.seng303.harmony.screens.CalendarScreen
 import nz.ac.canterbury.seng303.harmony.screens.HomeScreen
@@ -37,6 +41,7 @@ import nz.ac.canterbury.seng303.harmony.screens.RegisterScreen
 import org.koin.androidx.viewmodel.ext.android.viewModel as koinViewModel
 
 import nz.ac.canterbury.seng303.harmony.ui.theme.HarmonyTheme
+import nz.ac.canterbury.seng303.harmony.viewmodel.DailyLogViewModel
 import nz.ac.canterbury.seng303.harmony.viewmodel.SystemViewModel
 import nz.ac.canterbury.seng303.harmony.viewmodel.ProfileViewModel
 import java.time.LocalDate
@@ -45,6 +50,7 @@ import java.time.LocalDate
 class MainActivity : ComponentActivity() {
     private val profileViewModel: ProfileViewModel by koinViewModel()
     private val systemViewModel: SystemViewModel by koinViewModel()
+    private val dailyLogViewModel: DailyLogViewModel by viewModels()
 
     private lateinit var requestPermissionLauncher: ActivityResultLauncher<String>;
 
@@ -95,6 +101,7 @@ class MainActivity : ComponentActivity() {
         // this is temporary to check that if a profile exists, then it will load the home page instead
         profileViewModel.getProfile() // Updates the _profile
 
+
         setContent {
             HarmonyTheme {
                 val navController = rememberNavController()
@@ -137,7 +144,7 @@ class MainActivity : ComponentActivity() {
                                 HomeScreen(navController = navController)
                             }
                             composable("Calendar"){
-                                CalendarScreen(navController = navController)
+                                CalendarScreen(navController = navController, dailyLogViewModel = dailyLogViewModel)
                             }
                             composable("Profile"){
                                 profile?.let { prof ->
@@ -147,8 +154,19 @@ class MainActivity : ComponentActivity() {
                                     )
                                 }
                             }
-                            composable("LogDay"){
-                                LogDayScreen(navController = navController)
+                            composable(
+                                "LogDay/{selectedDate}",
+                                arguments = listOf(navArgument("selectedDate") {
+                                    type = NavType.StringType // Pass date as string
+                                })
+                            ) { backStackEntry ->
+                                // Convert the string date back to LocalDate
+                                val date = LocalDate.parse(backStackEntry.arguments?.getString("selectedDate"))
+                                LogDayScreen(navController = navController, dailyLogViewModel = dailyLogViewModel, selectedDate = date)
+                            }
+                            composable("LogDay") {
+                                // Log for today's date if no date is passed
+                                LogDayScreen(navController = navController, dailyLogViewModel = dailyLogViewModel)
                             }
                             composable("NotificationSettings") {
                                 NotificationSettingsScreen(

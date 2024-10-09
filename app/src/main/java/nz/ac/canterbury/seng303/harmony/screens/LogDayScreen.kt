@@ -22,16 +22,23 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import kotlinx.coroutines.launch
 import nz.ac.canterbury.seng303.harmony.R
+import nz.ac.canterbury.seng303.harmony.viewmodel.DailyLogViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LogDayScreen(navController: NavController) {
+fun LogDayScreen(navController: NavController,
+                 dailyLogViewModel: DailyLogViewModel,
+                 selectedDate: LocalDate? = null) {
+
 
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
 
-    val currentDate = LocalDate.now()
+    val logDate = selectedDate ?: LocalDate.now()
     var taskList by remember { mutableStateOf(emptyList<Task>()) }
+
+    val allLogs by dailyLogViewModel.allLogs.collectAsState()
+
+    val existingLog = allLogs.find { it.date == logDate }
 
     var selectedFeeling by remember { mutableStateOf(Feeling.HAPPY) }
     val feelings = Feeling.values()
@@ -184,26 +191,29 @@ fun LogDayScreen(navController: NavController) {
                     val drinkAmountEnum = drinkAmounts[selectedDrinkAmountIndex]
 
                     // Create DailyLog object
-                    val dailyLog = DailyLog.create(
-                        id = 0,
-                        date = currentDate, // Automatically uses the current date
+                    val updatedLog = DailyLog.create(
+                        id = existingLog?.id ?: allLogs.size + 1,
+                        date = logDate, // Automatically uses the current date
                         feeling = selectedFeeling,
                         sleepDuration = sleepDurationEnum,
                         drinkAmount = drinkAmountEnum,
                         tasks = taskList
                     )
 
-                    scope.launch {
-                        Toast.makeText(context, "Log saved successfully: $dailyLog", Toast.LENGTH_SHORT).show()
-                        navController.popBackStack()
+                    // If there's an existing log, update it, otherwise add a new one
+                    if (existingLog != null) {
+                        dailyLogViewModel.updateLog(updatedLog)
+                    } else {
+                        dailyLogViewModel.addLog(updatedLog)
                     }
+
+                    navController.popBackStack() // Navigate back after saving or updating
                 },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp)
+                modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Continue", style = MaterialTheme.typography.bodyLarge)
+                Text(if (existingLog != null) "Update Log" else "Save Log")
             }
+
 
             // "Do it later" clickable text
             Text(

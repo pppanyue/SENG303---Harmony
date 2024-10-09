@@ -17,6 +17,8 @@ import nz.ac.canterbury.seng303.harmony.components.Navigation
 
 @Composable
 fun HomeScreen(navController: NavController) {
+
+
     Box(
         modifier = Modifier
             .fillMaxSize()

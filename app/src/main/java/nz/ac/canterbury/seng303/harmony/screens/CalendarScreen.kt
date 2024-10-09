@@ -187,6 +187,12 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
+            Button(onClick = { navController.navigate("LogDay/$date") }) {
+                Text("Log for Selected Date")
+            }
+        } ?: run {
+            Text("No date selected.")
+
         }
     }
 
