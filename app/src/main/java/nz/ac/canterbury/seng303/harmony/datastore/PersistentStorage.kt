@@ -1,12 +1,16 @@
 package nz.ac.canterbury.seng303.harmony.datastore
 
+import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import com.google.gson.Gson
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import nz.ac.canterbury.seng303.harmony.models.Identifiable
 import java.lang.reflect.Type
@@ -25,9 +29,9 @@ class PersistentStorage<T>(
             dataStore.edit {
                 val jsonString = gson.toJson(cachedDataClone, type)
                 it[preferenceKey] = jsonString
-                emit(OPERATION_SUCCESS)
             }
-        }
+            emit(OPERATION_SUCCESS)
+        }.flowOn(Dispatchers.IO)
     }
 
     override fun insertAll(data: List<T>): Flow<Int> {
@@ -37,12 +41,15 @@ class PersistentStorage<T>(
             dataStore.edit {
                 val jsonString = gson.toJson(cachedDataClone, type)
                 it[preferenceKey] = jsonString
-                emit(OPERATION_SUCCESS)
             }
-        }
+            emit(OPERATION_SUCCESS)
+        }.flowOn(Dispatchers.IO)
     }
 
+
     override fun getAll(): Flow<List<T>> {
+        Log.w("PersistentStorage", "Calling getAll.")
+
         return dataStore.data.map { preferences ->
             val jsonString = preferences[preferenceKey] ?: EMPTY_JSON_STRING
             val elements = gson.fromJson<List<T>>(jsonString, type)
@@ -55,36 +62,46 @@ class PersistentStorage<T>(
             val cachedDataClone = getAll().first().toMutableList()
             val index = cachedDataClone.indexOfFirst { it.getIdentifier() == identifier }
             if (index != -1) {
-                cachedDataClone[index] = data  // Update the item with the new data
-                dataStore.edit {  // Save the updated list
+                cachedDataClone[index] = data
+                dataStore.edit {
                     val jsonString = gson.toJson(cachedDataClone, type)
                     it[preferenceKey] = jsonString
-                    emit(OPERATION_SUCCESS)
                 }
+                emit(OPERATION_SUCCESS)
             } else {
-                emit(OPERATION_FAILURE)  // Handle the case when the item with the given identifier is not found
+                emit(OPERATION_FAILURE)
             }
-        }
+        }.flowOn(Dispatchers.IO)
     }
 
     override fun get(where: (T) -> Boolean): Flow<T> {
         return flow {
-            val data = getAll().first().first(where)
-            emit(data)
-        }
+            val data = getAll().first().firstOrNull(where)
+            if (data != null) {
+                emit(data)
+            } else {
+                Log.w("PersistentStorage", "No element found matching the predicate.")
+            }
+        }.flowOn(Dispatchers.IO)
     }
 
     override fun delete(identifier: Int): Flow<Int> {
         return flow {
-            val cachedDataClone = getAll().first().toMutableList()
-            val updatedData = cachedDataClone.filterNot { it.getIdentifier() == identifier }
-            dataStore.edit {
-                val jsonString = gson.toJson(updatedData, type)
-                it[preferenceKey] = jsonString
+            val cachedDataClone = getAll().firstOrNull()?.toMutableList() ?: mutableListOf()
+
+            if (cachedDataClone.any { it.getIdentifier() == identifier }) {
+                val updatedData = cachedDataClone.filterNot { it.getIdentifier() == identifier }
+                dataStore.edit {
+                    val jsonString = gson.toJson(updatedData, type)
+                    it[preferenceKey] = jsonString
+                }
                 emit(OPERATION_SUCCESS)
+            } else {
+                emit(OPERATION_FAILURE)
             }
-        }
+        }.flowOn(Dispatchers.IO)
     }
+
 
     companion object {
         private const val OPERATION_SUCCESS = 1
