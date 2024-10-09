@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -40,6 +41,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -126,7 +128,7 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
                         LazyColumn(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(150.dp)
+                                .height(250.dp)
                         ) {
                         items(profile.targetTasks) { task ->
                             TaskItem(
@@ -357,20 +359,41 @@ fun TaskItem(
 @Composable
 fun DescriptionDialog(initialDesc: String, onDismiss: () -> Unit, onSubmit: (String) -> Unit) {
     var taskDescription by remember { mutableStateOf(initialDesc) }
+    var errorMessage by remember { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = { onDismiss() },
         title = { Text(text = if (initialDesc.isEmpty()) "Add a New Task" else "Edit Task") },
         text = {
-            DescriptionBox(
-                input = taskDescription,
-                onInputChange = { description -> taskDescription = description }
-            )
+            Column(
+                modifier = Modifier.height(100.dp)
+            ) {
+                DescriptionBox(
+                    input = taskDescription,
+                    onInputChange = { description ->
+                        taskDescription = description
+                        errorMessage = ""
+                    }
+                )
+                if (errorMessage.isNotEmpty()) {
+                    Text(
+                        text = errorMessage,
+                        color = Color.Red,
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
+            }
         },
+
         confirmButton = {
             Button(
                 onClick = {
-                    onSubmit(taskDescription.trim())
+                    if (taskDescription.trim().isEmpty()) {
+                        errorMessage = "Description cannot be empty"
+                    } else {
+                        errorMessage = ""
+                        onSubmit(taskDescription.trim())
+                    }
                 }
             ) {
                 Text("Submit")
@@ -393,7 +416,9 @@ fun DescriptionBox(input: String, onInputChange: (String) -> Unit) {
             onValueChange = onInputChange,
             label = { Text("Enter description") },
             modifier = Modifier
-                .weight(1f),
+                .weight(1f)
+                .heightIn(min = 56.dp, max = 72.dp),
+            maxLines = 2,
             shape = RoundedCornerShape(12.dp),
         )
     }
