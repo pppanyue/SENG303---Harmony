@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -121,15 +123,21 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
                             color = Black,
                         )
                     } else {
-                        profile.targetTasks.forEach { task ->
+                        LazyColumn(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(150.dp)
+                        ) {
+                        items(profile.targetTasks) { task ->
                             TaskItem(
                                 navController = navController,
                                 task = task,
                                 profileViewModel = profileViewModel,
                                 profile = profile,
                                 isExpanded = task == expandedTask,
-                                onExpandedChange = {
-                                    currentTask -> expandedTask = if (expandedTask == currentTask) null else currentTask
+                                onExpandedChange = { currentTask ->
+                                    expandedTask =
+                                        if (expandedTask == currentTask) null else currentTask
                                 }
                             )
                             Box(
@@ -138,7 +146,8 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
                                     .padding(8.dp)
                                     .height(2.dp)
                                     .border(BorderStroke(3.dp, Gray))
-                            )
+                                )
+                            }
                         }
 
                     }
