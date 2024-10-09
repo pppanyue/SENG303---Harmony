@@ -11,6 +11,7 @@ import nz.ac.canterbury.seng303.harmony.models.Profile
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 import nz.ac.canterbury.seng303.harmony.models.Task
+import java.time.LocalDate
 import kotlin.random.Random
 
 class ProfileViewModel(private val profileStorage: Storage<Profile>) : ViewModel() {
@@ -30,6 +31,7 @@ class ProfileViewModel(private val profileStorage: Storage<Profile>) : ViewModel
             name = name,
             targetSleepDuration = sleepDuration,
             targetTasks = tasks,
+            lastLogin = LocalDate.now()
         )
         profileStorage.insert(profile).catch { Log.e("PROFILE_VIEW_MODEL", "Could not insert profile") }
             .collect {}
