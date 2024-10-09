@@ -157,12 +157,6 @@ class MainActivity : ComponentActivity() {
                                 NotificationSettingsScreen(
                                     navController = navController,
                                     systemViewModel = systemViewModel
-//                                    showNotification = {context ->
-//                                        notificationViewModel.showNotification(context)
-//                                    },
-//                                    setDailyNotification = {context ->
-//                                        notificationViewModel.setDailyNotification(context)
-//                                    },
                                 )
                             }
                         }
