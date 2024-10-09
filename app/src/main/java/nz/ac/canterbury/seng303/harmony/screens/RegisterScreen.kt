@@ -50,7 +50,7 @@ import nz.ac.canterbury.seng303.harmony.viewmodel.CreateProfileViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, List<Task>) -> Unit) {
+fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, MutableList<Task>) -> Unit) {
 
     val createProfileViewModel: CreateProfileViewModel = viewModel()
 
@@ -77,7 +77,7 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, 
             tasksError = newTasksError
 
             if (!newNameError && !newSleepError && !newTasksError) {
-                createProfileFn(name, newSleepDuration, tasks)
+                createProfileFn(name, newSleepDuration, tasks.toMutableList())
                 navController.navigate("Home")
             }
         } else {

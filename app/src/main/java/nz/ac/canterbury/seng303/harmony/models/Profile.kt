@@ -1,14 +1,17 @@
 package nz.ac.canterbury.seng303.harmony.models
 
+import java.time.LocalDate
+
 data class Profile(
     val id: Int, // identify the profile in PersistentStorage
     val name: String,
     val targetSleepDuration: Int, // now it is in minutes
-    val targetTasks: List<Task>
+    val targetTasks: MutableList<Task>,
+    var lastLogin: LocalDate
 ) : Identifiable {
     companion object {
-        fun create(name: String, targetSleepDuration: Int, targetTasks: List<Task>): Profile {
-            return Profile(1, name, targetSleepDuration, targetTasks)
+        fun create(name: String, targetSleepDuration: Int, targetTasks: MutableList<Task>): Profile {
+            return Profile(1, name, targetSleepDuration, targetTasks, LocalDate.now())
         }
     }
 
@@ -22,6 +25,10 @@ data class Profile(
 
     override fun getIdentifier(): Int {
         return id
+    }
+
+    fun removeTask(task: Task) {
+        targetTasks.remove(task)
     }
 
 }

@@ -23,6 +23,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel as koinViewModel
 
 import nz.ac.canterbury.seng303.harmony.ui.theme.HarmonyTheme
 import nz.ac.canterbury.seng303.harmony.viewmodel.ProfileViewModel
+import java.time.LocalDate
 
 
 class MainActivity : ComponentActivity() {
@@ -38,6 +39,17 @@ class MainActivity : ComponentActivity() {
             HarmonyTheme {
                 val navController = rememberNavController()
                 val profile by profileViewModel.profile.collectAsState()
+
+                // When the user's last logged in date was not today, then reset the tasks to not done
+                if (profile != null) {
+                    if (profile!!.lastLogin != LocalDate.now()) {
+                        profile!!.targetTasks.forEach {
+                            task -> if (task.isDone) task.isDone = false
+                        }
+                    }
+
+                    profile!!.lastLogin = LocalDate.now()
+                }
 
                 // If a profile exists, it leads to the home page. Otherwise it leads to the Get Started screen
                 val startDestination = if (profile == null) {
@@ -67,7 +79,12 @@ class MainActivity : ComponentActivity() {
                                 CalendarScreen(navController = navController)
                             }
                             composable("Profile"){
-                                ProfileScreen(navController = navController)
+                                profile?.let { prof ->
+                                    ProfileScreen(navController = navController,
+                                        prof,
+                                        profileViewModel
+                                    )
+                                }
                             }
                             composable("LogDay"){
                                 LogDayScreen(navController = navController)
