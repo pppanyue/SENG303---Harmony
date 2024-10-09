@@ -195,7 +195,7 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
                 modifier = Modifier
                     .padding(top = 25.dp, bottom = 8.dp)
                     .clickable(
-                        onClick = {}
+                        onClick = {navController.navigate("NotificationSettings")}
                     )
             )
 
