@@ -11,10 +11,10 @@ import java.util.Locale
 data class DailyLog(
     val id: Int, // identify the dailyLog in PersistentStorage
     val date: Long, // log date, in milliseconds, e.g. : Calendar.getInstance().timeInMillis
-    val feeling: Feeling,
-    val sleepDuration: SleepDuration,
-    val drinkAmount: DrinkAmount,
-    val tasks: List<Task>
+    var feeling: Feeling,
+    var sleepDuration: SleepDuration,
+    var drinkAmount: DrinkAmount,
+    var tasks: List<Task>
 ) : Identifiable  {
     companion object {
 
