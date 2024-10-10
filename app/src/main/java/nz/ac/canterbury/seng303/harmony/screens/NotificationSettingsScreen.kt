@@ -6,6 +6,7 @@ import androidx.compose.material3.Button
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -52,103 +53,111 @@ fun NotificationSettingsScreen(
         systemViewModel.loadNotificationSetting()
     }
 
-    // same column style with the LogDay Screen
-    Column(
+    // similar style with the profile Screen
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Row (
-            horizontalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier.fillMaxWidth()
-        ){
-            Text(
-                text = "Notifications",
-                style = MaterialTheme.typography.displayMedium,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(bottom = 16.dp)
-            )
-            Image(
-                painter = painterResource(id = R.drawable.inapplogo),
-                contentDescription = "App Logo",
-                modifier = Modifier.size(60.dp)
-            )
-        }
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(16.dp)
+            .padding(16.dp)
+            .background(MaterialTheme.colorScheme.background)
+    ){
+        Column(
+            modifier = Modifier
+                .padding(horizontal = 16.dp, vertical = 8.dp)
         ) {
-            Text(
-                text = "Toggle Notification",
-
-                modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.primary
-            )
-            Switch(
-                checked = systemViewModel.isNotificationEnable,
-                onCheckedChange = { isChecked ->
-                    systemViewModel.updateNotificationStatus(isChecked)
-                    if (systemViewModel.isNotificationEnable) {
-                        systemViewModel.setDailyNotification(context)
-                    } else {
-                        systemViewModel.cancelDailyNotification(context)
-                    }
+            Row (
+                modifier = Modifier.fillMaxWidth()
+            ){
+                Column(
+                    modifier = Modifier.weight(1f)
+                ){
+                    Text(
+                        text = "Notifications",
+                        style = MaterialTheme.typography.displayMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(bottom = 16.dp)
+                    )
                 }
-            )
-        }
+                Column {
+                    Image(
+                        painter = painterResource(id = R.drawable.inapplogo),
+                        contentDescription = "App Logo",
+                        modifier = Modifier.size(60.dp)
+                    )
+                }
+            }
 
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(16.dp)
-        ) {
-            Text(
-                text = "Daily check-in time",
-
-                modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.primary
-            )
-
-            Box(
-                modifier = Modifier
-                    .padding(start = 16.dp)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(16.dp)
             ) {
+                Text(
+                    text = "Toggle Notification",
 
-                TimePickerDialog(
-                    selectedHour = systemViewModel.notificationTimeHour,
-                    selectedMinute = systemViewModel.notificationTimeMinute,
-                    onTimeSet = { hour, minute ->
-                        systemViewModel.updateNotificationTime(hour, minute)
-                        if (systemViewModel.isNotificationEnable){
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Switch(
+                    checked = systemViewModel.isNotificationEnable,
+                    onCheckedChange = { isChecked ->
+                        systemViewModel.updateNotificationStatus(isChecked)
+                        if (systemViewModel.isNotificationEnable) {
                             systemViewModel.setDailyNotification(context)
+                        } else {
+                            systemViewModel.cancelDailyNotification(context)
                         }
-                        Toast.makeText(context, "Daily notification time set to: ${String.format("%02d:%02d", hour, minute)}", Toast.LENGTH_SHORT).show()
                     }
                 )
             }
 
-        }
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(16.dp)
-        ) {
-            Button(
-                onClick = {
-                    Notification.showNotification(context)
-                }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(16.dp)
             ) {
-                Text(text = "Test Notification")
+                Text(
+                    text = "Daily check-in time",
+
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.primary
+                )
+
+                Box(
+                    modifier = Modifier
+                        .padding(start = 16.dp)
+                ) {
+
+                    TimePickerDialog(
+                        selectedHour = systemViewModel.notificationTimeHour,
+                        selectedMinute = systemViewModel.notificationTimeMinute,
+                        onTimeSet = { hour, minute ->
+                            systemViewModel.updateNotificationTime(hour, minute)
+                            if (systemViewModel.isNotificationEnable){
+                                systemViewModel.setDailyNotification(context)
+                            }
+                            Toast.makeText(context, "Daily notification time set to: ${String.format("%02d:%02d", hour, minute)}", Toast.LENGTH_SHORT).show()
+                        }
+                    )
+                }
+
             }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(16.dp)
+            ) {
+                Button(
+                    onClick = {
+                        Notification.showNotification(context)
+                    }
+                ) {
+                    Text(text = "Test Notification")
+                }
+            }
+
         }
-
     }
-
     Navigation(navController = navController, 3)
-
 
 }
 
