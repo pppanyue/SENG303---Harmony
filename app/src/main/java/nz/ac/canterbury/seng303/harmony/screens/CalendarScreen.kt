@@ -134,7 +134,7 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                 modifier = Modifier.padding(bottom = 8.dp)
             )
 
-            val selectedLog = allLogs.find { it.date == date }
+            val selectedLog = allLogs.find { it.date == dailyLogViewModel.convertLocalDateToLong(date) }
 
             selectedLog?.let { log ->
                 // Display log information
