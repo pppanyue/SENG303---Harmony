@@ -188,6 +188,9 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
                     }
                 }
             }
+
+            // TODO: is the preference button still necessary here? since we didn't handle that now
+
             Text(
                 text = stringResource(id = R.string.profile_screen_preference_link),
                 color = Rose,
@@ -256,28 +259,31 @@ fun TaskItem(
                         .fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
-                    // Tick Button to tick the task as being done for the day
-                    Box(
-                        modifier = Modifier
-                            .background(
-                                if (isEnabled) Rose else Gray,
-                                shape = RoundedCornerShape(25.dp)
-                            )
-                            .padding(horizontal = 16.dp, vertical = 4.dp)
-                    ) {
-                        IconButton(onClick = {
-                            task.isDone = !task.isDone
-                            isEnabled = false
-                        },
-                        enabled = isEnabled
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Check,
-                                contentDescription = "Tick",
-                                tint = White
-                            )
-                        }
-                    }
+
+                    // TODO: is the tick button still necessary here? since we didn't handle that now
+
+//                    // Tick Button to tick the task as being done for the day
+//                    Box(
+//                        modifier = Modifier
+//                            .background(
+//                                if (isEnabled) Rose else Gray,
+//                                shape = RoundedCornerShape(25.dp)
+//                            )
+//                            .padding(horizontal = 16.dp, vertical = 4.dp)
+//                    ) {
+//                        IconButton(onClick = {
+//                            task.isDone = !task.isDone
+//                            isEnabled = false
+//                        },
+//                        enabled = isEnabled
+//                        ) {
+//                            Icon(
+//                                imageVector = Icons.Outlined.Check,
+//                                contentDescription = "Tick",
+//                                tint = White
+//                            )
+//                        }
+//                    }
 
                     // Edit button to edit the task description
                     Box(
