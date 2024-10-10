@@ -48,6 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import nz.ac.canterbury.seng303.harmony.R
 import nz.ac.canterbury.seng303.harmony.components.Navigation
@@ -79,18 +80,19 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
                 Column(
                     modifier = Modifier.weight(1f)
                 ) {
+                    // Welcome message
                     Text(
-                        text = profile.name + ",",
-                        style = MaterialTheme.typography.titleLarge,
-                        color = Rose,
+                        text = profile.name,
+                        style = MaterialTheme.typography.displayMedium.copy(fontSize = 40.sp),
+                        color = MaterialTheme.colorScheme.primary,
                     )
                     Text(
-                        text = "adjust settings and\n" +
-                                "preferences here",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = Black,
+                        text = "adjust settings and \npreferences",
+                        style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Normal),
+                        modifier = Modifier.padding(bottom = 8.dp)
                     )
                 }
+
                 Column {
                     Image(painter = painterResource(id = R.drawable.logo),
                         contentDescription = "Start Screen Image",
@@ -108,7 +110,7 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
             )
             Box(
                 modifier = Modifier
-                    .background(color = LightGray)
+                    .background(color = MaterialTheme.colorScheme.primaryContainer)
                     .fillMaxWidth()
             ) {
                 Column(
@@ -147,7 +149,7 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
                                     .fillMaxWidth()
                                     .padding(8.dp)
                                     .height(2.dp)
-                                    .border(BorderStroke(3.dp, Gray))
+                                    .border(BorderStroke(3.dp, MaterialTheme.colorScheme.secondary))
                                 )
                             }
                         }
