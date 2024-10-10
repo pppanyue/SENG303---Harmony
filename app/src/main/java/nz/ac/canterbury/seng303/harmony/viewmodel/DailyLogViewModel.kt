@@ -1,43 +1,71 @@
 package nz.ac.canterbury.seng303.harmony.viewmodel
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.launch
+import nz.ac.canterbury.seng303.harmony.datastore.Storage
 import nz.ac.canterbury.seng303.harmony.models.*
 import java.time.LocalDate
+import java.time.ZoneId
 
-class DailyLogViewModel : ViewModel() {
+class DailyLogViewModel(private val dailyLogStorage: Storage<DailyLog>) : ViewModel() {
 
     // A MutableStateFlow to store the list of DailyLogs
-    private val _dailyLogs = MutableStateFlow<List<DailyLog>>(initialDailyLogs())
-    val allLogs = _dailyLogs.asStateFlow() // Public immutable Flow
+    private val _dailyLogs = MutableStateFlow<List<DailyLog>>(emptyList())
+    //    val allLogs: StateFlow<List<DailyLog>> = _dailyLogs.asStateFlow() // Public immutable Flow
+    val allLogs: StateFlow<List<DailyLog>> get() = _dailyLogs// Public immutable Flow
+
+    fun getLogs() = viewModelScope.launch {
+        dailyLogStorage.getAll()
+            .catch { Log.e("DAILYLOG_VIEWMODEL", it.toString()) }
+            .collect {
+                Log.i("DAILYLOG_VIEWMODEL", "Daily log loaded.")
+                Log.i("DAILYLOG_VIEWMODEL", allLogs.value.toString())
+                _dailyLogs.emit(it)
+            }
+
+    }
 
     // Function to add a new log
-    fun addLog(newLog: DailyLog) {
-        _dailyLogs.value = _dailyLogs.value + newLog
+    fun addLog(newLog: DailyLog) = viewModelScope.launch {
+        _dailyLogs.value += newLog
+        dailyLogStorage.insert(newLog)
+            .catch { Log.e("DAILYLOG_VIEWMODEL", it.toString()) }
+            .collect { Log.i("DAILYLOG_VIEWMODEL", "Daily log added: ${newLog.getFormattedDate()}") }
     }
 
-    fun deleteLog(logId: Int) {
+    fun deleteLog(logId: Int) = viewModelScope.launch {
         _dailyLogs.value = _dailyLogs.value.filter { it.id != logId }
+        dailyLogStorage.delete(logId)
+            .catch { Log.e("DAILYLOG_VIEWMODEL", it.toString()) }
+            .collect {Log.i("DAILYLOG_VIEWMODEL", "Daily log deleted: id:${logId}")}
     }
 
-    fun updateLog(updatedLog: DailyLog) {
+    fun updateLog(updatedLog: DailyLog) = viewModelScope.launch  {
         _dailyLogs.value = _dailyLogs.value.map { log ->
-            if (log.id == updatedLog.id) updatedLog else log
+            if (log.id == updatedLog.id) {
+                dailyLogStorage.edit(log.id, updatedLog)
+                    .catch { Log.e("DAILYLOG_VIEWMODEL", it.toString()) }
+                    .collect {Log.i("DAILYLOG_VIEWMODEL", "Daily log updated: ${log.getFormattedDate()}")}
+                updatedLog
+            } else log
         }
     }
 
-    // Initializes the list with some sample logs
-    private fun initialDailyLogs(): List<DailyLog> {
-        return listOf(
-            DailyLog(
-                id = 1,
-                date = LocalDate.now().minusDays(1),
-                feeling = Feeling.HAPPY,
-                sleepDuration = SleepDuration.SIX_TO_EIGHT_HOURS,
-                drinkAmount = DrinkAmount.TWO_LITERS,
-                tasks = listOf(Task("Go for a walk", true))
-            )
-        )
+    // convert date to milliseconds
+    fun convertLocalDateToLong(date: LocalDate): Long{
+        // Convert LocalDate to LocalDateTime at start of the day
+        val localDateTime = date.atStartOfDay()
+
+        // Convert LocalDateTime to Instant in the system's default time zone
+        val instant = localDateTime.atZone(ZoneId.systemDefault()).toInstant()
+
+        // Return the milliseconds since epoch
+        return instant.toEpochMilli()
     }
+
 }
