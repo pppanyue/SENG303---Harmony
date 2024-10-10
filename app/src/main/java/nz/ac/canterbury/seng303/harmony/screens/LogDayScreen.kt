@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -30,7 +31,6 @@ fun LogDayScreen(navController: NavController,
                  dailyLogViewModel: DailyLogViewModel,
                  selectedDate: LocalDate? = null) {
 
-
     val context = LocalContext.current
 
     val logDate = selectedDate ?: LocalDate.now()
@@ -38,15 +38,15 @@ fun LogDayScreen(navController: NavController,
 
     val allLogs by dailyLogViewModel.allLogs.collectAsState()
 
-    val existingLog = allLogs.find { it.date == logDate }
+    val existingLog = allLogs.find { it.date == dailyLogViewModel.convertLocalDateToLong(logDate) }
 
-    var selectedFeeling by remember { mutableStateOf(Feeling.HAPPY) }
+    var selectedFeeling by rememberSaveable { mutableStateOf(Feeling.HAPPY) }
     val feelings = Feeling.values()
 
-    var selectedSleepDurationIndex by remember { mutableStateOf(SleepDuration.LESS_THAN_FOUR_HOURS.value) }
+    var selectedSleepDurationIndex by rememberSaveable { mutableStateOf(SleepDuration.LESS_THAN_FOUR_HOURS.value) }
     val sleepDurations = SleepDuration.values()
 
-    var selectedDrinkAmountIndex by remember { mutableStateOf(DrinkAmount.ZERO_LITERS.value) }
+    var selectedDrinkAmountIndex by rememberSaveable { mutableStateOf(DrinkAmount.ZERO_LITERS.value) }
     val drinkAmounts = DrinkAmount.values()
 
     Column(
@@ -193,7 +193,7 @@ fun LogDayScreen(navController: NavController,
                     // Create DailyLog object
                     val updatedLog = DailyLog.create(
                         id = existingLog?.id ?: allLogs.size + 1,
-                        date = logDate, // Automatically uses the current date
+                        date = dailyLogViewModel.convertLocalDateToLong(logDate), // Automatically uses the current date
                         feeling = selectedFeeling,
                         sleepDuration = sleepDurationEnum,
                         drinkAmount = drinkAmountEnum,
