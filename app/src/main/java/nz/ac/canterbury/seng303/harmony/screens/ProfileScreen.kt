@@ -92,7 +92,7 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
                     )
                 }
                 Column {
-                    Image(painter = painterResource(id = R.drawable.logo),
+                    Image(painter = painterResource(id = R.drawable.inapplogo),
                         contentDescription = "Start Screen Image",
                         modifier = Modifier
                             .size(60.dp)
