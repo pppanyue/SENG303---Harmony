@@ -17,10 +17,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextAlign
 import androidx.navigation.NavController
 import nz.ac.canterbury.seng303.harmony.components.Navigation
+import nz.ac.canterbury.seng303.harmony.models.DrinkAmount
 import nz.ac.canterbury.seng303.harmony.viewmodel.DailyLogViewModel
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
+import androidx.compose.ui.platform.LocalContext
+import nz.ac.canterbury.seng303.harmony.models.SleepDuration
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -29,9 +32,13 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
     var selectedDate by remember { mutableStateOf<LocalDate?>(null) } // Track selected date
     val allLogs by dailyLogViewModel.allLogs.collectAsState()
 
+    val today = LocalDate.now()
+
     val daysInMonth = currentMonth.lengthOfMonth()
     val firstDayOfMonth = currentMonth.withDayOfMonth(1)
     val startDayOfWeek = firstDayOfMonth.dayOfWeek.value % 7 // Adjust for Sunday as 0
+
+    val context = LocalContext.current
 
     Column(
         modifier = Modifier
@@ -92,12 +99,18 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                         if (dayOfMonth > 0 && dayOfMonth <= daysInMonth) {
                             val dateForBox = currentMonth.withDayOfMonth(dayOfMonth)
 
+                            val borderColor = if (dateForBox == today) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
+                            }
+
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
                                     .size(50.dp)
                                     .padding(4.dp)
-                                    .border(1.dp, MaterialTheme.colorScheme.onSurface, shape = RoundedCornerShape(8.dp))
+                                    .border(1.dp, borderColor, shape = RoundedCornerShape(8.dp))
                                     .clip(RoundedCornerShape(8.dp))
                                     .clickable {
                                         selectedDate = dateForBox
@@ -146,8 +159,8 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                         .padding(16.dp)
                 ) {
                     Text(text = "Feeling: ${log.feeling.emoji} ${log.feeling.name}", style = MaterialTheme.typography.bodyLarge)
-                    Text(text = "Sleep Duration: ${log.sleepDuration.displayName}", style = MaterialTheme.typography.bodyLarge)
-                    Text(text = "Water Intake: ${log.drinkAmount.displayName}", style = MaterialTheme.typography.bodyLarge)
+                    Text(text = "Sleep Duration: ${SleepDuration.getDisplayName(context, log.sleepDuration.value)}")
+                    Text(text = "Water Intake: ${DrinkAmount.getDisplayName(context, log.drinkAmount.value)}")
 
                     if (log.tasks.isNotEmpty()) {
                         Text(text = "Tasks:", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 8.dp))
