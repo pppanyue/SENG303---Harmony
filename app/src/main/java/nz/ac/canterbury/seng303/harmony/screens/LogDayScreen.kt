@@ -5,7 +5,12 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -21,26 +26,40 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import nz.ac.canterbury.seng303.harmony.R
 import nz.ac.canterbury.seng303.harmony.viewmodel.DailyLogViewModel
+import nz.ac.canterbury.seng303.harmony.viewmodel.ProfileViewModel
+import kotlin.random.Random
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LogDayScreen(navController: NavController,
                  dailyLogViewModel: DailyLogViewModel,
+                 profileViewModel: ProfileViewModel,
                  selectedDate: LocalDate? = null) {
 
     val context = LocalContext.current
 
     val logDate = selectedDate ?: LocalDate.now()
-    var taskList by remember { mutableStateOf(emptyList<Task>()) }
+
+    LaunchedEffect(selectedDate) {
+//        logDate = selectedDate ?: LocalDate.now()
+        profileViewModel.profile.value?.let {
+            dailyLogViewModel.loadLogByDate(dailyLogViewModel.convertLocalDateToLong(logDate), it.targetTasks)
+        }
+    }
+
+    val currentLog by dailyLogViewModel.currentLog.collectAsState()
+
+//    var taskList = currentLog?.tasks
 
     val allLogs by dailyLogViewModel.allLogs.collectAsState()
 
     val existingLog = allLogs.find { it.date == dailyLogViewModel.convertLocalDateToLong(logDate) }
 
-    var selectedFeeling by rememberSaveable { mutableStateOf(Feeling.HAPPY) }
+//    var selectedFeeling = currentLog?.feeling
     val feelings = Feeling.values()
 
     var selectedSleepDurationIndex by rememberSaveable { mutableStateOf(SleepDuration.LESS_THAN_FOUR_HOURS.value) }
@@ -86,18 +105,20 @@ fun LogDayScreen(navController: NavController,
                 ) {
                     IconButton(
                         onClick = {
-                            selectedFeeling = feeling
+                            dailyLogViewModel.currentLog.value = currentLog?.copy(feeling = feeling)
                         },
                         modifier = Modifier
                             .clip(RoundedCornerShape(20.dp))
                             .background(
-                                if (feeling == selectedFeeling) MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
+                                if (feeling == currentLog?.feeling) MaterialTheme.colorScheme.primary.copy(
+                                    alpha = 0.2f
+                                )
                                 else Color.Transparent
                             )
                     ) {
                         Text(
                             text = feeling.emoji,
-                            color = if (feeling == selectedFeeling) MaterialTheme.colorScheme.primary
+                            color = if (feeling == currentLog?.feeling) MaterialTheme.colorScheme.primary
                             else MaterialTheme.colorScheme.onBackground
                         )
                     }
@@ -114,15 +135,22 @@ fun LogDayScreen(navController: NavController,
             color = MaterialTheme.colorScheme.primary)
 
         Column(modifier = Modifier.fillMaxWidth()) {
-            Slider(
-                value = selectedSleepDurationIndex.toFloat(),
-                onValueChange = { newValue ->
-                    selectedSleepDurationIndex = newValue.toInt()
-                },
-                valueRange = 0f..(sleepDurations.size - 1).toFloat(),
-                steps = sleepDurations.size - 2,
-                modifier = Modifier.fillMaxWidth()
-            )
+            currentLog?.sleepDuration?.value?.let {
+                Slider(
+                    value = it.toFloat(),
+                    onValueChange = { newValue ->
+
+                        val newSleepDuration = SleepDuration.fromInt(newValue.toInt())
+                        if (newSleepDuration != null) {
+                            dailyLogViewModel.currentLog.value = currentLog?.copy(sleepDuration = newSleepDuration)
+                        }
+//                        currentLog!!.sleepDuration = SleepDuration.fromInt(newValue.toInt())!!
+                    },
+                    valueRange = 0f..(sleepDurations.size - 1).toFloat(),
+                    steps = sleepDurations.size - 2,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -149,15 +177,22 @@ fun LogDayScreen(navController: NavController,
             color = MaterialTheme.colorScheme.primary)
 
         Column(modifier = Modifier.fillMaxWidth()) {
-            Slider(
-                value = selectedDrinkAmountIndex.toFloat(),
-                onValueChange = { newValue ->
-                    selectedDrinkAmountIndex = newValue.toInt()
-                },
-                valueRange = 0f..(drinkAmounts.size - 1).toFloat(),
-                steps = drinkAmounts.size - 2,
-                modifier = Modifier.fillMaxWidth()
-            )
+            currentLog?.drinkAmount?.value?.toFloat()?.let {
+                Slider(
+                    value = it,
+                    onValueChange = { newValue ->
+
+                        val newDrinkAmount = DrinkAmount.fromInt(newValue.toInt())
+                        if (newDrinkAmount != null) {
+                            dailyLogViewModel.currentLog.value = currentLog?.copy(drinkAmount = newDrinkAmount)
+                        }
+        //                    selectedDrinkAmountIndex = newValue.toInt()
+                    },
+                    valueRange = 0f..(drinkAmounts.size - 1).toFloat(),
+                    steps = drinkAmounts.size - 2,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -179,6 +214,26 @@ fun LogDayScreen(navController: NavController,
             }
         }
 
+        Text(text = "What did you get done?",
+            style = MaterialTheme.typography.headlineLarge,
+            color = MaterialTheme.colorScheme.primary)
+        LazyColumn(
+            modifier = Modifier.weight(1f)
+        ) {
+            currentLog?.tasks?.indices?.let {
+                items(it.toList()) { index ->
+                    TaskFinishField(
+                        task = currentLog?.tasks!![index],
+                        isTaskSelected = currentLog?.tasks!![index].isDone, // Check if the task is selected
+                        onTaskSelect = {
+                            currentLog?.tasks!![index].isDone = !currentLog?.tasks!![index].isDone
+                        }
+                    )
+                }
+            }
+
+        }
+
         Column(
             modifier = Modifier
                 .padding(16.dp),
@@ -191,20 +246,34 @@ fun LogDayScreen(navController: NavController,
                     val drinkAmountEnum = drinkAmounts[selectedDrinkAmountIndex]
 
                     // Create DailyLog object
-                    val updatedLog = DailyLog.create(
-                        id = existingLog?.id ?: allLogs.size + 1,
-                        date = dailyLogViewModel.convertLocalDateToLong(logDate), // Automatically uses the current date
-                        feeling = selectedFeeling,
-                        sleepDuration = sleepDurationEnum,
-                        drinkAmount = drinkAmountEnum,
-                        tasks = taskList
-                    )
+                    val updatedLog = currentLog?.let {
+                        DailyLog.create(
+                            // use allLogs.size + 1 could cause conflicts, if some previous logs deleted
+                //                        id = existingLog?.id ?: allLogs.size + 1,
+                            id = Random.nextInt(0, Int.MAX_VALUE),
+                            date = dailyLogViewModel.convertLocalDateToLong(logDate), // Automatically uses the current date
+                            feeling = it.feeling,
+                            sleepDuration = sleepDurationEnum,
+                            drinkAmount = drinkAmountEnum,
+                            tasks = currentLog!!.tasks
+                        )
+                        if (existingLog != null) {
+
+                        }
+
+                    }
 
                     // If there's an existing log, update it, otherwise add a new one
                     if (existingLog != null) {
-                        dailyLogViewModel.updateLog(updatedLog)
+                        currentLog?.let { dailyLogViewModel.updateLog(it) }
+                        Toast
+                            .makeText(context, "Log has been updated!", Toast.LENGTH_SHORT)
+                            .show()
                     } else {
-                        dailyLogViewModel.addLog(updatedLog)
+                        currentLog?.let { dailyLogViewModel.addLog(it) }
+                        Toast
+                            .makeText(context, "Log has been added!", Toast.LENGTH_SHORT)
+                            .show()
                     }
 
                     navController.popBackStack() // Navigate back after saving or updating
@@ -221,10 +290,58 @@ fun LogDayScreen(navController: NavController,
                 style = MaterialTheme.typography.bodyLarge.copy(
                     color = MaterialTheme.colorScheme.secondary
                 ),
-                modifier = Modifier.padding(top = 8.dp).clickable {
-                    Toast.makeText(context, "Check-in postponed", Toast.LENGTH_SHORT).show()
-                    navController.popBackStack()
-                }
+                modifier = Modifier
+                    .padding(top = 8.dp)
+                    .clickable {
+                        Toast
+                            .makeText(context, "Check-in postponed", Toast.LENGTH_SHORT)
+                            .show()
+                        navController.popBackStack()
+                    }
+            )
+        }
+    }
+}
+
+// referred the UI of the TaskField in RegisterScreen
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TaskFinishField(
+    task: Task,
+    isTaskSelected: Boolean,
+    onTaskSelect: (Boolean) -> Unit
+) {
+
+    var isSelected by rememberSaveable  { mutableStateOf(isTaskSelected) }
+
+    val backgroundColor = if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.2f) else Color.Transparent // Change color based on selection
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(backgroundColor)
+            .clickable {
+                onTaskSelect(!isSelected)
+                isSelected = !isSelected
+            }
+            .padding(8.dp),
+        horizontalArrangement = Arrangement.Start,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+
+        Text(
+            text = task.description,
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 8.dp),
+            style = MaterialTheme.typography.bodyLarge.copy(color = Color.Black),
+        )
+
+        if (isSelected) {
+            Icon(
+                imageVector = Icons.Default.Check,
+                contentDescription = "Selected",
+                modifier = Modifier.padding(start = 8.dp)
             )
         }
     }
