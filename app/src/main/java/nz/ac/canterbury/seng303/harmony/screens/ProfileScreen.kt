@@ -44,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -85,8 +86,7 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
                         color = Rose,
                     )
                     Text(
-                        text = "adjust settings and\n" +
-                                "preferences here",
+                        text = stringResource(id = R.string.profile_screen_adjust_prompt),
                         style = MaterialTheme.typography.titleMedium,
                         color = Black,
                     )
@@ -102,7 +102,7 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
             Text(
                 modifier = Modifier
                     .padding(top = 50.dp, bottom = 8.dp),
-                text = "Your todo list",
+                text = stringResource(id = R.string.profile_screen_todo_title),
                 style = MaterialTheme.typography.titleLarge,
                 color = Rose,
             )
@@ -120,7 +120,7 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
                         Text(
                             modifier = Modifier
                                 .padding(top = 8.dp, bottom = 8.dp),
-                            text = "You have no todos",
+                            text = stringResource(id = R.string.profile_screen_no_todos),
                             style = MaterialTheme.typography.bodyLarge,
                             color = Black,
                         )
@@ -167,7 +167,7 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
                             colors = ButtonDefaults.buttonColors(containerColor = Rose)
                         ) {
                             Text(
-                                text = "Add Task",
+                                text = stringResource(id = R.string.profile_screen_todo_add_button),
                                 color = White
                             )
                         }
@@ -189,7 +189,7 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
                 }
             }
             Text(
-                text = "Preferences",
+                text = stringResource(id = R.string.profile_screen_preference_link),
                 color = Rose,
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier
@@ -200,24 +200,13 @@ fun ProfileScreen(navController: NavController, profile: Profile, profileViewMod
             )
 
             Text(
-                text = "Notifications",
+                text = stringResource(id = R.string.profile_screen_notification_link),
                 color = Rose,
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier
                     .padding(top = 8.dp, bottom = 8.dp)
                     .clickable(
-                        onClick = {navController.navigate("NotificationSettings")}
-                    )
-            )
-
-            Text(
-                text = "Sleep Settings",
-                color = Rose,
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier
-                    .padding(top = 8.dp, bottom = 8.dp)
-                    .clickable(
-                        onClick = {}
+                        onClick = { navController.navigate("NotificationSettings") }
                     )
             )
         }
@@ -363,7 +352,14 @@ fun DescriptionDialog(initialDesc: String, onDismiss: () -> Unit, onSubmit: (Str
 
     AlertDialog(
         onDismissRequest = { onDismiss() },
-        title = { Text(text = if (initialDesc.isEmpty()) "Add a New Task" else "Edit Task") },
+        title = {
+            Text(
+                text =
+                if (initialDesc.isEmpty()) {
+                    stringResource(id = R.string.profile_screen_new_task_dialog_title)
+                } else
+                    stringResource(id = R.string.profile_screen_edit_task_dialog_title)
+            )},
         text = {
             Column(
                 modifier = Modifier.height(100.dp)

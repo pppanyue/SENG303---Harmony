@@ -66,10 +66,12 @@
     <!-- Profile screen -->
     <string name="profile_screen_adjust_prompt">adjust settings and preferences here</string>
     <string name="profile_screen_todo_title">Your todo list</string>
+    <string name="profile_screen_no_todos">You have no todos</string>
     <string name="profile_screen_todo_add_button">Add Task</string>
     <string name="profile_screen_preference_link">Preferences</string>
     <string name="profile_screen_notification_link">Notifications</string>
-    <string name="profile_screen_sleep_setting_link">Sleep Settings</string>
+    <string name="profile_screen_new_task_dialog_title">Add New Task</string>
+    <string name="profile_screen_edit_task_dialog_title">Edit Task</string>
 
     <!-- Notification settings screen -->
     <string name="notification_setting_screen_title">Sleep Settings</string>
