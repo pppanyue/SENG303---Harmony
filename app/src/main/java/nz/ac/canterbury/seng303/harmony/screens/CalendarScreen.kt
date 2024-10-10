@@ -3,7 +3,6 @@ package nz.ac.canterbury.seng303.harmony.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -99,7 +98,7 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                 ) {
                     for (day in 0 until 7) {
                         val dayOfMonth = week * 7 + day - startDayOfWeek + 1
-                        if (dayOfMonth > 0 && dayOfMonth <= daysInMonth) {
+                        if (dayOfMonth in 1..daysInMonth) {
                             val dateForBox = currentMonth.withDayOfMonth(dayOfMonth)
 
                             val borderColor = if (dateForBox == today) {
