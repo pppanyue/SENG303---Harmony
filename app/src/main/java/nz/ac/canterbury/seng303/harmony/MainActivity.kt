@@ -165,11 +165,13 @@ class MainActivity : ComponentActivity() {
                             ) { backStackEntry ->
                                 // Convert the string date back to LocalDate
                                 val date = LocalDate.parse(backStackEntry.arguments?.getString("selectedDate"))
-                                LogDayScreen(navController = navController, dailyLogViewModel = dailyLogViewModel, selectedDate = date)
+                                LogDayScreen(navController = navController, dailyLogViewModel = dailyLogViewModel
+                                    , profileViewModel = profileViewModel, selectedDate = date)
                             }
                             composable("LogDay") {
                                 // Log for today's date if no date is passed
-                                LogDayScreen(navController = navController, dailyLogViewModel = dailyLogViewModel)
+                                LogDayScreen(navController = navController, dailyLogViewModel = dailyLogViewModel
+                                    , profileViewModel = profileViewModel)
                             }
                             composable("NotificationSettings") {
                                 NotificationSettingsScreen(
