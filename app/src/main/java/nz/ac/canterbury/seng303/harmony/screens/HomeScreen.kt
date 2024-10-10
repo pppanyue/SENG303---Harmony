@@ -3,6 +3,7 @@ package nz.ac.canterbury.seng303.harmony.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -165,36 +167,48 @@ fun HomeScreen(navController: NavController) {
 
 @Composable
 fun QuoteBoxContent() {
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(4.dp),
-        horizontalAlignment = Alignment.Start
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(8.dp)
+            .background(MaterialTheme.colorScheme.primary)
     ) {
-        // Top quote mark
+        // Top right quote mark
         Text(
             text = "“",
-            fontSize = 40.sp,
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(top = 4.dp, start = 4.dp)
+                .size(32.dp)
+            ,
+            fontSize = 32.sp,
             fontWeight = FontWeight.Bold,
-            color = Color.White
+            color = MaterialTheme.colorScheme.onPrimary,
         )
 
-        // Main quote text
+        // Main quote text, centered in the Box
         Text(
-            text = "Success is not final...",
-            style = MaterialTheme.typography.bodyMedium.copy(
-                fontWeight = FontWeight.Bold,
-                color = Color.White
-            ),
-            lineHeight = 28.sp,
-            modifier = Modifier.padding(start = 8.dp)
+            text = "Success is not final," +
+                    "failure is not fatal: It is the " +
+                    "courage to continue that counts.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onPrimary,
+            modifier = Modifier
+                .align(Alignment.Center) // Center the text within the Box
+                .padding(horizontal = 8.dp) // Optional horizontal padding
         )
 
-        // Bottom quote mark
+        // Bottom left quote mark
         Text(
             text = "”",
-            fontSize = 40.sp,
+            modifier = Modifier
+                .align(Alignment.BottomEnd) // Positions at the bottom start
+                .padding(top = 4.dp) // Adjust padding as needed
+                .size(24.dp) // Ensures a fixed size for better positioning
+            ,
+            fontSize = 32.sp,
             fontWeight = FontWeight.Bold,
-            color = Color.White,
-            modifier = Modifier.align(Alignment.End)
+            color = MaterialTheme.colorScheme.onPrimary,
         )
     }
 }
