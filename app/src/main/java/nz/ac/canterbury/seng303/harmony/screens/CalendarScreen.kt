@@ -3,8 +3,11 @@ package nz.ac.canterbury.seng303.harmony.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowForward
@@ -140,11 +143,7 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
 
 
         selectedDate?.let { date ->
-            Text(
-                text = "Selected Date: ${date.format(DateTimeFormatter.ofPattern("dd MMMM yyyy"))}",
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.padding(bottom = 8.dp)
-            )
+
 
             val selectedLog = allLogs.find { it.date == dailyLogViewModel.convertLocalDateToLong(date) }
 
@@ -153,34 +152,48 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .height(330.dp)
                         .padding(8.dp)
-                        .border(1.dp, MaterialTheme.colorScheme.onSurface, shape = RoundedCornerShape(8.dp))
+                        .border(
+                            1.dp,
+                            MaterialTheme.colorScheme.onSurface,
+                            shape = RoundedCornerShape(8.dp)
+                        )
+
                         .padding(16.dp)
                 ) {
+                    Text(
+                        text = "Selected Date: ${date.format(DateTimeFormatter.ofPattern("dd MMMM yyyy"))}",
+                        style = MaterialTheme.typography.bodyLarge)
                     Text(text = "Feeling: ${log.feeling.emoji} ${log.feeling.name}", style = MaterialTheme.typography.bodyLarge)
                     Text(text = "Sleep Duration: ${SleepDuration.getDisplayName(context, log.sleepDuration.value)}")
                     Text(text = "Water Intake: ${DrinkAmount.getDisplayName(context, log.drinkAmount.value)}")
 
                     if (log.tasks.isNotEmpty()) {
-                        Text(text = "Tasks:", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 8.dp))
-                        log.tasks.forEach { task ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(text = task.description, style = MaterialTheme.typography.bodyMedium)
-                                Text(
-                                    text = if (task.isDone) "Done" else "Not Done",
-                                    color = if (task.isDone) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                                    style = MaterialTheme.typography.bodyMedium
-                                )
+                        Text(text = "Tasks:", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 4.dp))
+                        Column (
+                            Modifier
+                                .height(60.dp)
+                                .verticalScroll(rememberScrollState())){
+                            log.tasks.forEach { task ->
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(text = task.description, style = MaterialTheme.typography.bodyMedium)
+                                    Text(
+                                        text = if (task.isDone) "Done" else "Not Done",
+                                        color = if (task.isDone) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                }
                             }
                         }
                     } else {
-                        Text(text = "No tasks for today.", style = MaterialTheme.typography.bodyMedium)
+                        Text(text = "No tasks for today.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
                     }
-
+                    Spacer(modifier = Modifier.height(130.dp).weight(1f))
                     // Delete button for the log
                     Spacer(modifier = Modifier.height(16.dp))
                     Button(
@@ -220,6 +233,8 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
             Text("No date selected.")
         }
     }
+
+    Spacer(modifier = Modifier.height(16.dp))
 
     // Bottom Navigation
     Navigation(navController = navController, 1)
