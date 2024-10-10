@@ -65,7 +65,8 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, 
 
     fun handleSave() {
         val newNameError = name.isBlank()
-        val newSleepInputError = (sleepHours.isEmpty() && sleepMinutes.isEmpty())
+        val newSleepInputError = ((sleepHours.isEmpty() || sleepMinutes.isEmpty()) ||
+                sleepHours.toInt() !in 0..24 || sleepMinutes.toInt() !in 0..59)
         if(!newSleepInputError) {
             // unit: minutes
             val newSleepDuration = sleepHours.toInt() * 60 + sleepMinutes.toInt()
