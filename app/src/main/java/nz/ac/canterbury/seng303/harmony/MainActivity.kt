@@ -50,7 +50,7 @@ import java.time.LocalDate
 class MainActivity : ComponentActivity() {
     private val profileViewModel: ProfileViewModel by koinViewModel()
     private val systemViewModel: SystemViewModel by koinViewModel()
-    private val dailyLogViewModel: DailyLogViewModel by viewModels()
+    private val dailyLogViewModel: DailyLogViewModel by koinViewModel()
 
     private lateinit var requestPermissionLauncher: ActivityResultLauncher<String>;
 
@@ -95,8 +95,11 @@ class MainActivity : ComponentActivity() {
 //            }
 //        }
 
-        // load default settings when launch the app first time
+        // load default settings and logs when launch the app first time
         systemViewModel.loadDefaultSettings()
+
+        // load logs to dailyLogViewModel when launch
+        dailyLogViewModel.getLogs()
 
         // this is temporary to check that if a profile exists, then it will load the home page instead
         profileViewModel.getProfile() // Updates the _profile
