@@ -139,7 +139,6 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
         Spacer(modifier = Modifier.height(16.dp))
 
 
-        // Display log for selected date
         selectedDate?.let { date ->
             Text(
                 text = "Selected Date: ${date.format(DateTimeFormatter.ofPattern("dd MMMM yyyy"))}",
@@ -193,19 +192,32 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                     ) {
                         Text("Delete Log")
                     }
+
+                    // Update button for the existing log
+                    Button(
+                        onClick = { navController.navigate("LogDay/$date") },
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary)
+                    ) {
+                        Text("Update Log for Selected Date")
+                    }
                 }
             } ?: run {
+                // No log for selected date, show button to create a new log
                 Text(
                     text = "No log found for this date.",
                     style = MaterialTheme.typography.bodyMedium
                 )
-            }
-            Button(onClick = { navController.navigate("LogDay/$date") }) {
-                Text("Log for Selected Date")
+                Button(
+                    onClick = { navController.navigate("LogDay/$date") },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary)
+                ) {
+                    Text("Log for Selected Date")
+                }
             }
         } ?: run {
             Text("No date selected.")
-
         }
     }
 
