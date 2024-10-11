@@ -84,7 +84,7 @@ fun HomeScreen(navController: NavController, profile: Profile, dailyLogViewModel
                     modifier = Modifier.padding(top = 8.dp, start = 8.dp)
                 )
                 Text(
-                    text = "Tom",
+                    text = profile.name,
                     style = MaterialTheme.typography.displayMedium.copy(fontSize = 40.sp),
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(bottom = 8.dp, start = 8.dp)
