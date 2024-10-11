@@ -17,32 +17,57 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key.Companion.F
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import nz.ac.canterbury.seng303.harmony.R
 import nz.ac.canterbury.seng303.harmony.components.Navigation
+import nz.ac.canterbury.seng303.harmony.models.DailyLog
+import nz.ac.canterbury.seng303.harmony.models.Profile
+import nz.ac.canterbury.seng303.harmony.models.SleepDuration
+import nz.ac.canterbury.seng303.harmony.viewmodel.DailyLogViewModel
+import nz.ac.canterbury.seng303.harmony.viewmodel.ProfileViewModel
+import java.time.LocalDate
+import kotlin.random.Random
 
+val quotes = listOf(
+    "Be the change that you wish to see in the world.",
+    "Success is not final, failure is not fatal: It is the courage to continue that counts.",
+    "Don't sit down and wait for the opportunities to come. Get up and make them.",
+    "The bad news is time flies. The good news is you're the pilot.",
+    "A person who never made a mistake never tried anything new.",
+    "Happiness is not by chance, but by choice.",
+    "I never dreamed about success. I worked for it."
+)
 
 @Composable
-fun HomeScreen(navController: NavController) {
+fun HomeScreen(navController: NavController, profile: Profile, dailyLogViewModel: DailyLogViewModel) {
+
+    val allLogs by dailyLogViewModel.allLogs.collectAsState()
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(16.dp).background(MaterialTheme.colorScheme.background)
     ) {
         // Top row with Welcome message and logo
         Row(
@@ -79,34 +104,33 @@ fun HomeScreen(navController: NavController) {
 
         // Log your day button
         Button(
-            onClick = { /* Handle log your day action */ },
+            onClick = { navController.navigate("LogDay") },
             modifier = Modifier
                 .align(Alignment.End)
-                .padding(bottom = 16.dp)
+                .padding(bottom = 4.dp)
         ) {
             Text(text = "Log your day")
         }
 
         // Spacer between button and containers
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(180.dp),
+                .height(140.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             // Left container
             Box(
                 modifier = Modifier
-                    .weight(2f)
+                    .weight(1.8f)
                     .fillMaxHeight()
                     .clip(RoundedCornerShape(24.dp))
                     .background(MaterialTheme.colorScheme.primary),
                 contentAlignment = Alignment.Center
             ) {
-                // Content for the left large container
-                Text("Tasks", color = MaterialTheme.colorScheme.onPrimary)
+                TasksBoxContent(profile)
             }
 
             Spacer(modifier = Modifier.width(16.dp))
@@ -114,14 +138,13 @@ fun HomeScreen(navController: NavController) {
             // Top right container
             Box(
                 modifier = Modifier
-                    .weight(1f)
+                    .weight(1.2f)
                     .fillMaxHeight()
                     .clip(RoundedCornerShape(24.dp))
                     .background(MaterialTheme.colorScheme.primaryContainer),
                 contentAlignment = Alignment.Center
             ) {
-                // Content for the right small container
-                Text("Need to catch some zzzs?", color = MaterialTheme.colorScheme.onPrimaryContainer)
+                WaterBoxContent(profile, allLogs)
             }
         }
 
@@ -137,14 +160,13 @@ fun HomeScreen(navController: NavController) {
             // Bottom left
             Box(
                 modifier = Modifier
-                    .weight(1f)
+                    .weight(1.25f)
                     .fillMaxHeight()
                     .clip(RoundedCornerShape(24.dp))
                     .background(MaterialTheme.colorScheme.primaryContainer),
                 contentAlignment = Alignment.Center
             ) {
-                // Content for the bottom left container
-                Text("Need to de-stress?", color = MaterialTheme.colorScheme.onPrimaryContainer)
+                SleepBoxContext(profile, allLogs)
             }
 
             Spacer(modifier = Modifier.width(16.dp))
@@ -152,7 +174,7 @@ fun HomeScreen(navController: NavController) {
             // Bottom right
             Box(
                 modifier = Modifier
-                    .weight(1f)
+                    .weight(1.75f)
                     .fillMaxHeight()
                     .clip(RoundedCornerShape(24.dp))
                     .background(MaterialTheme.colorScheme.primary),
@@ -161,12 +183,199 @@ fun HomeScreen(navController: NavController) {
                 QuoteBoxContent()
             }
         }
+
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.SpaceBetween,
+            horizontalAlignment = Alignment.Start
+        ) {
+            Spacer(modifier = Modifier.height(60.dp))
+
+            Text(
+                text = "How you've been feeling this week",
+                style = MaterialTheme.typography.bodyLarge.copy(fontSize = 20.sp),
+                color = MaterialTheme.colorScheme.primary
+            )
+
+            Text(
+                text = "A red circle means you haven't logged that day. Try to keep on top of it for the best results!",
+                style = MaterialTheme.typography.bodySmall.copy(fontStyle = FontStyle.Italic),
+                color = MaterialTheme.colorScheme.onBackground
+            )
+
+            Box(
+                modifier = Modifier.fillMaxWidth().align(Alignment.CenterHorizontally)
+            ) {
+                WeekFeelingDisplay(allLogs)
+            }
+
+        }
     }
     Navigation(navController = navController, 0)
 }
 
+fun waterDrunkPerWeek(dailyLogs: List<DailyLog>, profile: Profile): Int {
+    val today = LocalDate.now()
+    val sevenDaysAgo = today.minusDays(7)
+
+    // Filter logs from the last 7 days
+    val lastSevenDaysLogs = dailyLogs.filter { it.date.isAfter(sevenDaysAgo) || it.date.isEqual(sevenDaysAgo) }
+
+    // Sum the total amount of water drunk over the last week
+    val totalWaterLiters = lastSevenDaysLogs.sumOf { log ->
+        log.drinkAmount.value
+    }
+    return totalWaterLiters
+}
+
+@Composable
+fun WaterBoxContent(profile: Profile, allLogs: List<DailyLog>) {
+    Column(
+        modifier = Modifier.fillMaxSize()
+            .padding(8.dp).background(MaterialTheme.colorScheme.primaryContainer),
+        verticalArrangement = Arrangement.SpaceBetween,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = "Stay hydrated",
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
+            color = MaterialTheme.colorScheme.onPrimaryContainer
+        )
+
+        Text(
+            text = "You drunk",
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onPrimaryContainer
+        )
+
+        Text(
+            text = waterDrunkPerWeek(allLogs, profile).toString(),
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+            color = MaterialTheme.colorScheme.onPrimaryContainer
+        )
+
+        Text(
+            text = "liters of water last week",
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onPrimaryContainer
+        )
+    }
+}
+
+@Composable
+fun TasksBoxContent(profile: Profile,) {
+    val numCompleted = profile.targetTasks.count { it.isDone }
+    val quote = when {
+        numCompleted == 0 -> "The first step is often the hardest"
+        numCompleted > 0 && numCompleted < profile.targetTasks.size -> "Keep going!"
+        numCompleted == profile.targetTasks.size -> "You did it!"
+        else -> ""
+    }
+
+   Column(
+       modifier = Modifier.fillMaxSize()
+           .padding(8.dp).background(MaterialTheme.colorScheme.primary),
+       verticalArrangement = Arrangement.SpaceBetween,
+       horizontalAlignment = Alignment.CenterHorizontally
+   ) {
+       Text(
+           text = profile.name + ", you have completed",
+           style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+           color = MaterialTheme.colorScheme.onPrimary
+       )
+
+       Text(
+           text = numCompleted.toString(),
+           style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.Black),
+           color = MaterialTheme.colorScheme.onPrimary
+       )
+
+       Text(
+           text = "out of " + profile.targetTasks.size + " tasks today",
+           style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+           color = MaterialTheme.colorScheme.onPrimary
+       )
+
+       Spacer(modifier = Modifier.height(8.dp))
+
+       Text(
+           text = quote,
+           style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic),
+           color = MaterialTheme.colorScheme.onPrimary
+       )
+   }
+}
+
+fun isAboveTarget(sleepDuration: SleepDuration, targetSleepDuration: Int): Boolean {
+    return when (sleepDuration) {
+        SleepDuration.LESS_THAN_FOUR_HOURS -> targetSleepDuration < (4.0 * 60)
+        SleepDuration.FOUR_TO_SIX_HOURS -> targetSleepDuration < (6.0 * 60)
+        SleepDuration.SIX_TO_EIGHT_HOURS -> targetSleepDuration <= (6.0 * 60)
+        SleepDuration.MORE_THAN_EIGHT_HOURS -> true
+    }
+}
+
+fun sleepDurationAboveTarget(dailyLogs: List<DailyLog>, profile: Profile): Int {
+    // Get today's date and calculate the date 7 days ago
+    val today = LocalDate.now()
+    val sevenDaysAgo = today.minusDays(7)
+
+    // Filter the logs for the last 7 days
+    val lastSevenDaysLogs = dailyLogs.filter { it.date.isAfter(sevenDaysAgo) || it.date.isEqual(sevenDaysAgo) }
+
+    // Count the number of times the logged sleep duration was greater than the target
+    val countAboveTarget = lastSevenDaysLogs.count { log -> isAboveTarget(log.sleepDuration, profile.targetSleepDuration) }
+
+    return countAboveTarget
+}
+
+@Composable
+fun SleepBoxContext(profile: Profile, allLogs: List<DailyLog>) {
+    Column(
+        modifier = Modifier.fillMaxSize()
+            .padding(8.dp).background(MaterialTheme.colorScheme.primaryContainer),
+        verticalArrangement = Arrangement.SpaceBetween,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = "Need to catch some zzzs?",
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
+            color = MaterialTheme.colorScheme.onPrimaryContainer
+        )
+
+        Text(
+            text = "You reached your sleep goal",
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onPrimaryContainer
+        )
+
+        Text(
+            text = sleepDurationAboveTarget(allLogs, profile).toString(),
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+            color = MaterialTheme.colorScheme.onPrimaryContainer
+        )
+
+        Text(
+            text = "time in the last week",
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onPrimaryContainer
+        )
+    }
+}
+
 @Composable
 fun QuoteBoxContent() {
+
+    val randomQuote = remember { quotes[Random.nextInt(quotes.size)] }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -188,11 +397,10 @@ fun QuoteBoxContent() {
 
         // Main quote text, centered in the Box
         Text(
-            text = "Success is not final," +
-                    "failure is not fatal: It is the " +
-                    "courage to continue that counts.",
+            text = randomQuote,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onPrimary,
+            textAlign = TextAlign.Center,
             modifier = Modifier
                 .align(Alignment.Center) // Center the text within the Box
                 .padding(horizontal = 8.dp) // Optional horizontal padding
@@ -212,3 +420,74 @@ fun QuoteBoxContent() {
         )
     }
 }
+
+@Composable
+fun WeekFeelingDisplay(dailyLogs: List<DailyLog>) {
+    val today = LocalDate.now()
+    val lastSevenDays = (0..6).map { today.minusDays(it.toLong()) }.reversed()
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        for (day in lastSevenDays) {
+            val logForDay = dailyLogs.find { it.date.isEqual(day) }
+
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+
+                if(day.isEqual(today)) {
+                    if (logForDay != null) {
+                        Text(text = logForDay.feeling.emoji, style = MaterialTheme.typography.bodyLarge)
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .size(20.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primary)
+                        )
+                    }
+
+                    Text(
+                        text = day.dayOfWeek.name.take(3),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Black
+                    )
+
+                    Text(
+                        text = day.dayOfMonth.toString(),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Black
+                    )
+                } else {
+                    if (logForDay != null) {
+                        Text(text = logForDay.feeling.emoji, style = MaterialTheme.typography.bodyLarge)
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .size(20.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primary)
+                        )
+                    }
+
+                    Text(
+                        text = day.dayOfWeek.name.take(3),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+
+                    Text(
+                        text = day.dayOfMonth.toString(),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        }
+    }
+}
+

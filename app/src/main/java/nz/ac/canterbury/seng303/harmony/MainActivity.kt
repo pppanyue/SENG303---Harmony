@@ -141,7 +141,9 @@ class MainActivity : ComponentActivity() {
                             }
 
                             composable("Home") {
-                                HomeScreen(navController = navController)
+                                profile?.let { prof ->
+                                    HomeScreen(navController = navController, profile = prof, dailyLogViewModel = dailyLogViewModel)
+                                }
                             }
                             composable("Calendar"){
                                 CalendarScreen(navController = navController, dailyLogViewModel = dailyLogViewModel)
