@@ -145,7 +145,7 @@ fun HomeScreen(navController: NavController, profile: Profile, dailyLogViewModel
                     .background(MaterialTheme.colorScheme.primaryContainer),
                 contentAlignment = Alignment.Center
             ) {
-                WaterBoxContent(profile, allLogs)
+                WaterBoxContent(allLogs)
             }
         }
 
@@ -235,7 +235,7 @@ fun waterDrunkPerWeek(dailyLogs: List<DailyLog>): Int {
 }
 
 @Composable
-fun WaterBoxContent(profile: Profile, allLogs: List<DailyLog>) {
+fun WaterBoxContent(allLogs: List<DailyLog>) {
     Column(
         modifier = Modifier.fillMaxSize()
             .padding(8.dp).background(MaterialTheme.colorScheme.primaryContainer),
