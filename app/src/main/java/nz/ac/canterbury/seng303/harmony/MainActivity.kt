@@ -103,7 +103,7 @@ class MainActivity : ComponentActivity() {
 //            }
 //        }
 
-        // load default settings and logs when launch the app first time
+        // load default settings when launch the app first time
         systemViewModel.loadDefaultSettings()
 
         // load logs to dailyLogViewModel when launch
@@ -183,7 +183,9 @@ class MainActivity : ComponentActivity() {
                                 }
 
                                 composable("Home") {
-                                    HomeScreen(navController = navController)
+                                    profile?.let { prof ->
+                                        HomeScreen(navController = navController, profile = prof, dailyLogViewModel = dailyLogViewModel)
+                                    }
                                 }
                                 composable("Calendar") {
                                     CalendarScreen(

@@ -91,7 +91,7 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp) // Add padding to the entire screen for better UI layout
+            .padding(16.dp).background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier

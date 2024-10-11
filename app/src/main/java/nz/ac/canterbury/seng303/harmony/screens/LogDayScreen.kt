@@ -34,7 +34,6 @@ import nz.ac.canterbury.seng303.harmony.viewmodel.DailyLogViewModel
 import nz.ac.canterbury.seng303.harmony.viewmodel.ProfileViewModel
 import kotlin.random.Random
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LogDayScreen(navController: NavController,
                  dailyLogViewModel: DailyLogViewModel,
@@ -72,7 +71,7 @@ fun LogDayScreen(navController: NavController,
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(16.dp).background(MaterialTheme.colorScheme.background),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Row (

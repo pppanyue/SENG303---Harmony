@@ -1,6 +1,7 @@
 package nz.ac.canterbury.seng303.harmony.screens
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -28,8 +29,7 @@ import nz.ac.canterbury.seng303.harmony.R
 fun StartScreen(navController: NavController) {
     Box(
         modifier = Modifier
-//            .fillMaxSize()
-            .fillMaxHeight()
+            .fillMaxHeight().background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
