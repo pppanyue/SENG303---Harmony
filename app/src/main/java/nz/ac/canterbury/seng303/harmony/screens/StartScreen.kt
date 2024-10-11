@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -29,7 +30,8 @@ import nz.ac.canterbury.seng303.harmony.R
 fun StartScreen(navController: NavController) {
     Box(
         modifier = Modifier
-            .fillMaxHeight().background(MaterialTheme.colorScheme.background)
+            .fillMaxHeight()
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -43,14 +45,14 @@ fun StartScreen(navController: NavController) {
                     .size(300.dp)
             )
             Text(
-                text = "Welcome",
+                text = stringResource(id = R.string.start_screen_welcome),
                 style = MaterialTheme.typography.headlineLarge,
                 color = Color.Black,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 8.dp)
             )
             Text(
-                text = "We're so excited to start this journey with you",
+                text = stringResource(id = R.string.start_screen_greeting),
                 style = MaterialTheme.typography.bodyLarge,
                 color = Color.Black,
                 textAlign = TextAlign.Center,
@@ -67,7 +69,7 @@ fun StartScreen(navController: NavController) {
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
             ) {
                 Text(
-                    text = "Let's Start",
+                    text = stringResource(id = R.string.start_screen_start_button),
                     color = Color.White
                 )
             }

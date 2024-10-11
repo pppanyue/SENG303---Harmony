@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -71,7 +72,7 @@ fun NotificationSettingsScreen(
                     modifier = Modifier.weight(1f)
                 ){
                     Text(
-                        text = "Notifications",
+                        text = stringResource(id = R.string.notification),
                         style = MaterialTheme.typography.displayMedium,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(bottom = 16.dp)
@@ -91,7 +92,7 @@ fun NotificationSettingsScreen(
                 modifier = Modifier.padding(16.dp)
             ) {
                 Text(
-                    text = "Toggle Notification",
+                    text = stringResource(id = R.string.notification_setting_screen_toggle_prompt),
 
                     modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.bodyLarge,
@@ -115,7 +116,7 @@ fun NotificationSettingsScreen(
                 modifier = Modifier.padding(16.dp)
             ) {
                 Text(
-                    text = "Daily check-in time",
+                    text = stringResource(id = R.string.notification_setting_screen_check_in_Prompt),
 
                     modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.bodyLarge,
@@ -135,7 +136,7 @@ fun NotificationSettingsScreen(
                             if (systemViewModel.isNotificationEnable){
                                 systemViewModel.setDailyNotification(context)
                             }
-                            Toast.makeText(context, "Daily notification time set to: ${String.format("%02d:%02d", hour, minute)}", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, "${R.string.notification_set_time} ${String.format("%02d:%02d", hour, minute)}", Toast.LENGTH_SHORT).show()
                         }
                     )
                 }
@@ -151,7 +152,7 @@ fun NotificationSettingsScreen(
                         Notification.showNotification(context)
                     }
                 ) {
-                    Text(text = "Test Notification")
+                    Text(text = stringResource(id = R.string.notification_test))
                 }
             }
 

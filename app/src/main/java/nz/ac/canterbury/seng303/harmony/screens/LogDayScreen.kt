@@ -24,6 +24,7 @@ import nz.ac.canterbury.seng303.harmony.models.*
 import java.time.LocalDate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.navigation.Navigation
@@ -71,7 +72,8 @@ fun LogDayScreen(navController: NavController,
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp).background(MaterialTheme.colorScheme.background),
+            .padding(16.dp)
+            .background(MaterialTheme.colorScheme.background),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Row (
@@ -79,7 +81,7 @@ fun LogDayScreen(navController: NavController,
             modifier = Modifier.fillMaxWidth()
         ){
             Text(
-                text = "Check In",
+                text = stringResource(id = R.string.log_screen_title),
                 style = MaterialTheme.typography.displayMedium,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(bottom = 16.dp)
@@ -91,7 +93,7 @@ fun LogDayScreen(navController: NavController,
             )
         }
 
-        Text(text = "How do you feel today?",
+        Text(text = stringResource(id = R.string.log_screen_feeling_prompt),
             style = MaterialTheme.typography.headlineLarge,
             color = MaterialTheme.colorScheme.primary)
         Row(
@@ -130,7 +132,7 @@ fun LogDayScreen(navController: NavController,
             }
         }
 
-        Text(text = "How many hours did you sleep?",
+        Text(text = stringResource(id = R.string.log_screen_sleep_prompt),
             style = MaterialTheme.typography.headlineLarge,
             color = MaterialTheme.colorScheme.primary)
 
@@ -159,10 +161,10 @@ fun LogDayScreen(navController: NavController,
                 sleepDurations.forEach { duration ->
                     Text(
                         text = when (duration) {
-                            SleepDuration.LESS_THAN_FOUR_HOURS -> "< 4 hours"
-                            SleepDuration.FOUR_TO_SIX_HOURS -> "4-6 hours"
-                            SleepDuration.SIX_TO_EIGHT_HOURS -> "6-8 hours"
-                            SleepDuration.MORE_THAN_EIGHT_HOURS -> "8+ hours"
+                            SleepDuration.LESS_THAN_FOUR_HOURS -> "< " + stringResource(id = R.string.sleep_duration_less_than_four_hours)
+                            SleepDuration.FOUR_TO_SIX_HOURS -> stringResource(id = R.string.sleep_duration_four_to_six_hours)
+                            SleepDuration.SIX_TO_EIGHT_HOURS -> stringResource(id = R.string.sleep_duration_six_to_eight_hours)
+                            SleepDuration.MORE_THAN_EIGHT_HOURS -> stringResource(id = R.string.sleep_duration_more_than_eight_hours)
                         },
                         style = MaterialTheme.typography.bodySmall,
                         textAlign = TextAlign.Center,
@@ -201,10 +203,10 @@ fun LogDayScreen(navController: NavController,
                 drinkAmounts.forEach { amount ->
                     Text(
                         text = when (amount) {
-                            DrinkAmount.ZERO_LITERS -> "0mL"
-                            DrinkAmount.ONE_LITERS -> "1000mL"
-                            DrinkAmount.TWO_LITERS -> "2000mL"
-                            DrinkAmount.MORE_THAN_THREE_LITERS -> "3000mL+"
+                            DrinkAmount.ZERO_LITERS -> stringResource(id = R.string.drink_amount_0ml)
+                            DrinkAmount.ONE_LITERS -> stringResource(id = R.string.drink_amount_1000ml)
+                            DrinkAmount.TWO_LITERS -> stringResource(id = R.string.drink_amount_2000ml)
+                            DrinkAmount.MORE_THAN_THREE_LITERS -> stringResource(id = R.string.drink_amount_3000ml_plus)
                         },
                         style = MaterialTheme.typography.bodySmall,
                         textAlign = TextAlign.Center,
@@ -214,7 +216,7 @@ fun LogDayScreen(navController: NavController,
             }
         }
 
-        Text(text = "What did you get done?",
+        Text(text = stringResource(id = R.string.log_screen_task_prompt),
             style = MaterialTheme.typography.headlineLarge,
             color = MaterialTheme.colorScheme.primary)
         LazyColumn(
@@ -267,12 +269,12 @@ fun LogDayScreen(navController: NavController,
                     if (existingLog != null) {
                         currentLog?.let { dailyLogViewModel.updateLog(it) }
                         Toast
-                            .makeText(context, "Log has been updated!", Toast.LENGTH_SHORT)
+                            .makeText(context, R.string.log_updated, Toast.LENGTH_SHORT)
                             .show()
                     } else {
                         currentLog?.let { dailyLogViewModel.addLog(it) }
                         Toast
-                            .makeText(context, "Log has been added!", Toast.LENGTH_SHORT)
+                            .makeText(context, R.string.log_added, Toast.LENGTH_SHORT)
                             .show()
                     }
 
@@ -280,13 +282,15 @@ fun LogDayScreen(navController: NavController,
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(if (existingLog != null) "Update Log" else "Save Log")
+                Text(if (existingLog != null) stringResource(id = R.string.update_log_button) else stringResource(
+                    id = R.string.save_log_button
+                ))
             }
 
 
             // "Do it later" clickable text
             Text(
-                text = "Do it later",
+                text = stringResource(id = R.string.do_it_later),
                 style = MaterialTheme.typography.bodyLarge.copy(
                     color = MaterialTheme.colorScheme.secondary
                 ),
@@ -294,7 +298,7 @@ fun LogDayScreen(navController: NavController,
                     .padding(top = 8.dp)
                     .clickable {
                         Toast
-                            .makeText(context, "Check-in postponed", Toast.LENGTH_SHORT)
+                            .makeText(context, R.string.check_in_postponed, Toast.LENGTH_SHORT)
                             .show()
                         navController.navigate("Home")
                     }

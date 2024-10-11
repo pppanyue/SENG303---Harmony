@@ -39,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -91,7 +92,8 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp).background(MaterialTheme.colorScheme.background)
+            .padding(16.dp)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -116,7 +118,7 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, 
                 )
             }
             Text(
-                text = "Let's get started",
+                text = stringResource(id = R.string.reg_screen_commence_word),
                 style = MaterialTheme.typography.displayMedium,
                 color = Color.Black,
                 modifier = Modifier
@@ -125,7 +127,7 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, 
 
             // First name
             Text(
-                text = "To start off, what should we call you?",
+                text = stringResource(id = R.string.reg_screen_name_prompt),
                 style = MaterialTheme.typography.bodyLarge,
                 color = Color.Black,
                 modifier = Modifier
@@ -136,7 +138,7 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, 
                 onInputChange = { newName -> name = newName}
             )
             Text(
-                text = if (nameError) "Please supply a name" else "",
+                text = if (nameError) stringResource(id = R.string.supply_name) else "",
                 style = MaterialTheme.typography.labelMedium.copy(color = Color.Red),
             )
 
@@ -144,7 +146,7 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, 
 
             // Sleep target
             Text(
-                text = "How many hours do you want to sleep each night?",
+                text = stringResource(id = R.string.reg_screen_sleep_hour_prompt),
                 style = MaterialTheme.typography.bodyLarge,
                 color = Color.Black,
                 modifier = Modifier
@@ -159,7 +161,7 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, 
                 OutlinedTextField(
                     value = sleepHours,
                     onValueChange = { newValue: String -> sleepHours = newValue.filter { it.isDigit() } },
-                    label = { Text("Hours") },
+                    label = { Text(stringResource(id = R.string.hours)) },
                     modifier = Modifier
                         .weight(1f) // Weight to make both input fields equal in width
                         .padding(end = 8.dp), // Space between hours and minutes fields
@@ -172,7 +174,7 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, 
                 OutlinedTextField(
                     value = sleepMinutes,
                     onValueChange = { newValue: String -> sleepMinutes = newValue.filter { it.isDigit() } },
-                    label = { Text("Minutes") },
+                    label = { Text(stringResource(id = R.string.minutes)) },
                     modifier = Modifier
                         .weight(1f) // Weight to balance with hours input field
                         .padding(start = 8.dp), // Space between minutes and hours
@@ -182,7 +184,7 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, 
                 )
             }
             Text(
-                text = if (sleepError) "Please supply a valid time" else "",
+                text = if (sleepError) stringResource(id = R.string.valid_time) else "",
                 style = MaterialTheme.typography.labelMedium.copy(color = Color.Red),
             )
 
@@ -197,20 +199,23 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, 
             ) {
                 Column {
                     Text(
-                        text = "What do you want to accomplish each day?",
+                        text = stringResource(id = R.string.reg_screen_task_prompt),
                         style = MaterialTheme.typography.bodyLarge,
                         color = Color.Black,
                         modifier = Modifier.padding(bottom = 2.dp)
                     )
                     Text(
-                        text = "You can update this later",
+                        text = stringResource(id = R.string.update_later),
                         style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
                         color = Color.Gray,
                         modifier = Modifier.padding(bottom = 8.dp)
                     )
                 }
 
-                Box(modifier = Modifier.size(30.dp).clip(RoundedCornerShape(40.dp)).background(MaterialTheme.colorScheme.primary)) {
+                Box(modifier = Modifier
+                    .size(30.dp)
+                    .clip(RoundedCornerShape(40.dp))
+                    .background(MaterialTheme.colorScheme.primary)) {
                     IconButton(
                         onClick = { tasks = tasks + Task.create("", false) },
                         modifier = Modifier.fillMaxSize()) {
@@ -251,7 +256,7 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, 
             }
 
             Text(
-                text = if (tasksError) "Please supply at least 2 valid tasks" else "",
+                text = if (tasksError) stringResource(id = R.string.two_valid_task) else "",
                 style = MaterialTheme.typography.labelMedium.copy(color = Color.Red),
             )
 
@@ -266,7 +271,7 @@ fun RegisterScreen(navController: NavController, createProfileFn: (String, Int, 
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
             ) {
                 Text(
-                    text = "Let's Go!",
+                    text = stringResource(id = R.string.lets_go),
                     color = Color.White
                 )
             }
@@ -288,7 +293,7 @@ fun InputBox(input: String, onInputChange: (String) -> Unit) {
         OutlinedTextField(
             value = input,
             onValueChange = onInputChange,
-            label = { Text("Enter your name") },
+            label = { Text(stringResource(id = R.string.enter_name)) },
             modifier = Modifier
                 .weight(1f),
             shape = RoundedCornerShape(12.dp),
@@ -327,7 +332,7 @@ fun TaskField(
         OutlinedTextField(
             value = task.description,
             onValueChange = onTaskChange,
-            label = { Text("Task") },
+            label = { Text(stringResource(id = R.string.task)) },
             modifier = Modifier
                 .weight(1f)
                 .padding(start = 8.dp),

@@ -27,6 +27,8 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import nz.ac.canterbury.seng303.harmony.R
 import nz.ac.canterbury.seng303.harmony.models.SleepDuration
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -47,7 +49,8 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp).background(MaterialTheme.colorScheme.background),
+            .padding(16.dp)
+            .background(MaterialTheme.colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // Month Navigation Row
@@ -87,8 +90,16 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceAround
         ) {
-            for (day in listOf("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")) {
-                Text(text = day, textAlign = TextAlign.Center)
+            for (day in listOf(
+                R.string.week_abbr_sun,
+                R.string.week_abbr_mon,
+                R.string.week_abbr_tue,
+                R.string.week_abbr_wed,
+                R.string.week_abbr_thu,
+                R.string.week_abbr_fri,
+                R.string.week_abbr_sat
+            )) {
+                Text(text = stringResource(id = day), textAlign = TextAlign.Center)
             }
         }
 
@@ -164,11 +175,11 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                         .padding(16.dp)
                 ) {
                     Text(
-                        text = "Selected Date: ${date.format(DateTimeFormatter.ofPattern("dd MMMM yyyy"))}",
+                        text = "${context.getString(R.string.selected_date)} ${date.format(DateTimeFormatter.ofPattern("dd MMMM yyyy"))}",
                         style = MaterialTheme.typography.bodyLarge)
-                    Text(text = "Feeling: ${log.feeling.emoji} ${log.feeling.name}", style = MaterialTheme.typography.bodyLarge)
-                    Text(text = "Sleep Duration: ${SleepDuration.getDisplayName(context, log.sleepDuration.value)}")
-                    Text(text = "Water Intake: ${DrinkAmount.getDisplayName(context, log.drinkAmount.value)}")
+                    Text(text = "${context.getString(R.string.feeling)} ${log.feeling.emoji} ${log.feeling.name}", style = MaterialTheme.typography.bodyLarge)
+                    Text(text = "${context.getString(R.string.sleep_duration)} ${SleepDuration.getDisplayName(context, log.sleepDuration.value)}")
+                    Text(text = "${context.getString(R.string.water_intake)} ${DrinkAmount.getDisplayName(context, log.drinkAmount.value)}")
 
                     if (log.tasks.isNotEmpty()) {
                         Text(text = "Tasks:", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 4.dp))
@@ -192,9 +203,11 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                             }
                         }
                     } else {
-                        Text(text = "No tasks for today.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
+                        Text(text = stringResource(id = R.string.no_tasks_today_prompt), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
                     }
-                    Spacer(modifier = Modifier.height(130.dp).weight(1f))
+                    Spacer(modifier = Modifier
+                        .height(130.dp)
+                        .weight(1f))
                     // Delete button for the log
                     Spacer(modifier = Modifier.height(16.dp))
                     Button(
@@ -204,7 +217,7 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.error)
                     ) {
-                        Text("Delete Log")
+                        Text(text = stringResource(id = R.string.delete_log))
                     }
 
                     Row(
@@ -218,7 +231,7 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                             modifier = Modifier.weight(1f),
                             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary)
                         ) {
-                            Text("Update Log for Selected Date")
+                            Text(text = stringResource(id = R.string.update_log))
                         }
                         Spacer(modifier = Modifier.height(8.dp))
                         // share log button
@@ -228,15 +241,15 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                                     val formattedDate = log.getFormattedDate()
 
                                     val tasksInfo = log.tasks.joinToString("\n") { task ->
-                                        "• ${task.description}: ${if (task.isDone) "Completed" else "Incomplete"}"
+                                        "• ${task.description}: ${if (task.isDone) R.string.completed else R.string.in_completed}"
                                     }
 
                                     val shareString = """
-                                        |Daily Log - $formattedDate
-                                        |Feeling: ${log.feeling}
-                                        |Sleep Duration: ${context.getString(log.sleepDuration.displayNameResId)}
-                                        |Drink Amount: ${context.getString(log.drinkAmount.displayNameResId)}
-                                        |Tasks:
+                                        |${context.getString(R.string.daily_log)} $formattedDate
+                                        |${context.getString(R.string.feeling)} ${log.feeling}
+                                        |${context.getString(R.string.sleep_duration)} ${context.getString(log.sleepDuration.displayNameResId)}
+                                        |${context.getString(R.string.water_intake)} ${context.getString(log.drinkAmount.displayNameResId)}
+                                        |${context.getString(R.string.tasks)}
                                         |$tasksInfo
                                     """.trimMargin()
 
@@ -244,8 +257,9 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                                         type = "text/plain"
                                         putExtra(Intent.EXTRA_TEXT, shareString)
                                     }
+                                    val sharePrompt = context.getString(R.string.share_prompt)
                                     val chooserIntent =
-                                        Intent.createChooser(shareIntent, "Share Daily Log Using")
+                                        Intent.createChooser(shareIntent, sharePrompt)
                                     context.startActivity(chooserIntent)
                                 }
 
@@ -264,7 +278,7 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
             } ?: run {
                 // No log for selected date, show button to create a new log
                 Text(
-                    text = "No log found for this date.",
+                    text = stringResource(id = R.string.no_log_found),
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Button(
@@ -272,11 +286,11 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary)
                 ) {
-                    Text("Log for Selected Date")
+                    Text(stringResource(id = R.string.log_button))
                 }
             }
         } ?: run {
-            Text("No date selected.")
+            Text(stringResource(id = R.string.no_date_select))
         }
     }
 

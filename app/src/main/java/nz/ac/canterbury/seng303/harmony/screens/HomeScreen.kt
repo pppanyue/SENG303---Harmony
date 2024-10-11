@@ -32,7 +32,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key.Companion.F
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -50,15 +52,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import kotlin.random.Random
 
-val quotes = listOf(
-    "Be the change that you wish to see in the world.",
-    "Success is not final, failure is not fatal: It is the courage to continue that counts.",
-    "Don't sit down and wait for the opportunities to come. Get up and make them.",
-    "The bad news is time flies. The good news is you're the pilot.",
-    "A person who never made a mistake never tried anything new.",
-    "Happiness is not by chance, but by choice.",
-    "I never dreamed about success. I worked for it."
-)
+
 
 @Composable
 fun HomeScreen(navController: NavController, profile: Profile, dailyLogViewModel: DailyLogViewModel) {
@@ -68,7 +62,8 @@ fun HomeScreen(navController: NavController, profile: Profile, dailyLogViewModel
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp).background(MaterialTheme.colorScheme.background)
+            .padding(16.dp)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         // Top row with Welcome message and logo
         Row(
@@ -79,7 +74,7 @@ fun HomeScreen(navController: NavController, profile: Profile, dailyLogViewModel
             Column() {
                     // Welcome message
                 Text(
-                    text = "Welcome Back,",
+                    text = stringResource(id = R.string.home_screen_greeting),
                     style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Normal),
                     modifier = Modifier.padding(top = 8.dp, start = 8.dp)
                 )
@@ -110,7 +105,7 @@ fun HomeScreen(navController: NavController, profile: Profile, dailyLogViewModel
                 .align(Alignment.End)
                 .padding(bottom = 4.dp)
         ) {
-            Text(text = "Log your day")
+            Text(text = stringResource(id = R.string.log_your_day))
         }
 
         // Spacer between button and containers
@@ -193,19 +188,21 @@ fun HomeScreen(navController: NavController, profile: Profile, dailyLogViewModel
             Spacer(modifier = Modifier.height(60.dp))
 
             Text(
-                text = "How you've been feeling this week",
+                text = stringResource(id = R.string.home_screen_week_summary_prompt),
                 style = MaterialTheme.typography.bodyLarge.copy(fontSize = 20.sp),
                 color = MaterialTheme.colorScheme.primary
             )
 
             Text(
-                text = "A red circle means you haven't logged that day. Try to keep on top of it for the best results!",
+                text = stringResource(id = R.string.red_circle_explain),
                 style = MaterialTheme.typography.bodySmall.copy(fontStyle = FontStyle.Italic),
                 color = MaterialTheme.colorScheme.onBackground
             )
 
             Box(
-                modifier = Modifier.fillMaxWidth().align(Alignment.CenterHorizontally)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .align(Alignment.CenterHorizontally)
             ) {
                 WeekFeelingDisplay(allLogs)
             }
@@ -237,8 +234,10 @@ fun waterDrunkPerWeek(dailyLogs: List<DailyLog>): Int {
 @Composable
 fun WaterBoxContent(allLogs: List<DailyLog>) {
     Column(
-        modifier = Modifier.fillMaxSize()
-            .padding(8.dp).background(MaterialTheme.colorScheme.primaryContainer),
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(8.dp)
+            .background(MaterialTheme.colorScheme.primaryContainer),
         verticalArrangement = Arrangement.SpaceBetween,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -283,13 +282,15 @@ fun TasksBoxContent(profile: Profile,) {
     }
 
    Column(
-       modifier = Modifier.fillMaxSize()
-           .padding(8.dp).background(MaterialTheme.colorScheme.primary),
+       modifier = Modifier
+           .fillMaxSize()
+           .padding(8.dp)
+           .background(MaterialTheme.colorScheme.primary),
        verticalArrangement = Arrangement.SpaceBetween,
        horizontalAlignment = Alignment.CenterHorizontally
    ) {
        Text(
-           text = profile.name + ", you have completed",
+           text = profile.name + stringResource(id = R.string.have_completed),
            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
            color = MaterialTheme.colorScheme.onPrimary
        )
@@ -301,7 +302,7 @@ fun TasksBoxContent(profile: Profile,) {
        )
 
        Text(
-           text = "out of " + profile.targetTasks.size + " tasks today",
+           text = stringResource(id = R.string.task_num_prompt1) + " " + profile.targetTasks.size + " " + stringResource(id = R.string.task_num_prompt2),
            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
            color = MaterialTheme.colorScheme.onPrimary
        )
@@ -346,20 +347,22 @@ fun sleepDurationAboveTarget(dailyLogs: List<DailyLog>, profile: Profile): Int {
 @Composable
 fun SleepBoxContext(profile: Profile, allLogs: List<DailyLog>) {
     Column(
-        modifier = Modifier.fillMaxSize()
-            .padding(8.dp).background(MaterialTheme.colorScheme.primaryContainer),
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(8.dp)
+            .background(MaterialTheme.colorScheme.primaryContainer),
         verticalArrangement = Arrangement.SpaceBetween,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Need to catch some zzzs?",
+            text = stringResource(id = R.string.home_screen_sleep_prompt),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
             color = MaterialTheme.colorScheme.onPrimaryContainer
         )
 
         Text(
-            text = "You reached your sleep goal",
+            text = stringResource(id = R.string.home_screen_reach_goal),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -373,7 +376,7 @@ fun SleepBoxContext(profile: Profile, allLogs: List<DailyLog>) {
         )
 
         Text(
-            text = "time in the last week",
+            text = stringResource(id = R.string.home_screen_sleep_last_week),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -384,6 +387,8 @@ fun SleepBoxContext(profile: Profile, allLogs: List<DailyLog>) {
 @Composable
 fun QuoteBoxContent() {
 
+    val context = LocalContext.current
+    val quotes = context.resources.getStringArray(R.array.quotes).toList()
     val randomQuote = remember { quotes[Random.nextInt(quotes.size)] }
 
     Box(

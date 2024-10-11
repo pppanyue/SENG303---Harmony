@@ -74,9 +74,9 @@ class MainActivity : ComponentActivity() {
             ActivityResultContracts.RequestPermission()
         ) { isGranted: Boolean ->
             if (isGranted) {
-                Toast.makeText(this, "Notification permission granted.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.NotificationGranted, Toast.LENGTH_SHORT).show()
             } else {
-                Toast.makeText(this, "Notification permission denied.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.NotificationDenied, Toast.LENGTH_SHORT).show()
             }
         }
 

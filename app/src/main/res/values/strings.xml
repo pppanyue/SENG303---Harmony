@@ -5,6 +5,12 @@
     <string name="app_name">Harmony</string>
     <string name="user_name_default">Guest</string>
 
+    <!-- Notification -->
+    <string name="NotificationGranted">Notification permission granted.</string>
+    <string name="NotificationDenied">Notification permission denied.</string>
+    <string name="ChannelDescription">Receive daily task reminders.</string>
+
+
     <!-- Week abbreviations -->
     <string name="week_abbr_mon">Mon</string>
     <string name="week_abbr_tue">Tue</string>
@@ -22,7 +28,7 @@
     <string name="feelings_stressed">Stressed</string>
 
     <!-- Sleep duration -->
-    <string name="sleep_duration_less_than_four_hours">&lt; 4 hours</string>
+    <string name="sleep_duration_less_than_four_hours">4 hours</string>
     <string name="sleep_duration_four_to_six_hours">4–6 hours</string>
     <string name="sleep_duration_six_to_eight_hours">6–8 hours</string>
     <string name="sleep_duration_more_than_eight_hours">8+ hours</string>
@@ -47,21 +53,60 @@
     <string name="reg_screen_task_hint">Try to keep the tasks so small actionable tasks that you could complete each day</string>
     <string name="reg_screen_task_placeholder1">Exercise for 30 minutes</string>
     <string name="reg_screen_task_placeholder2">Read 10 pages of a book</string>
+    <string name="supply_name">Please supply a name</string>
+    <string name="hours">Hours</string>
+    <string name="minutes">Minutes</string>
+    <string name="valid_time">Please supply a valid time</string>
+    <string name="update_later">You can update this later</string>
+    <string name="two_valid_task">Please supply at least 2 valid tasks</string>
+    <string name="lets_go">Let\'s Go!</string>
+    <string name="enter_name">Enter your name</string>
+    <string name="task">Task</string>
 
     <!-- Home screen -->
     <string name="home_screen_greeting">Welcome back,</string>
     <string name="home_screen_sleep_prompt">Need to catch some ZZZs?</string>
     <string name="home_screen_sleep_info1">You averaged</string>
     <string name="home_screen_sleep_info2">hours of sleep this week</string>
+    <string name="home_screen_sleep_last_week">time in the last week</string>
+    <string name="home_screen_reach_goal">time in the last week</string>
     <string name="home_screen_task_placeholder">Tasks</string>
     <string name="home_screen_relax_prompt">Need to de-stress?</string>
     <string name="home_screen_relax_hint">Run through a guided breathing session</string>
     <string name="home_screen_week_summary_prompt">How you\'ve been feeling this week?</string>
+    <string name="log_your_day">Log your day</string>
+    <string name="stay_hydrated">Stay hydrated</string>
+    <string name="you_drunk">You drunk</string>
+    <string name="last_week_water">liters of water last week</string>
+    <string name="red_circle_explain">A red circle means you haven\'t logged that day. Try to keep on top of it for the best results!</string>
+    <string name="complete_progress1">The first step is often the hardest</string>
+    <string name="complete_progress2">Keep going!</string>
+    <string name="complete_progress3">You did it!</string>
+    <string name="have_completed">, you have completed</string>
+    <string name="task_num_prompt1">out of  </string>
+    <string name="task_num_prompt2"> tasks today</string>
 
     <!-- Calendar screen -->
     <string name="calendar_screen_check_prompt">Check out your progress!</string>
     <string name="calendar_screen_congratulation">Congratulations! You have a %1$d-day streak.</string>
     <string name="calendar_screen_calendar_placeholder">Calendar</string>
+    <string name="selected_date">Selected Date:</string>
+    <string name="feeling">Feeling:</string>
+    <string name="sleep_duration">Sleep Duration:</string>
+    <string name="water_intake">Water Intake:</string>
+    <string name="no_tasks_today_prompt">No tasks for today.</string>
+    <string name="delete_log">Delete Log</string>
+    <string name="update_log">Update Log for Selected Date</string>
+    <string name="completed">Completed</string>
+    <string name="in_completed">Incomplete</string>
+    <string name="daily_log">Daily Log - </string>
+    <string name="tasks">Tasks:</string>
+    <string name="share_prompt">Share Daily Log Using</string>
+    <string name="no_log_found">No log found for this date.</string>
+    <string name="no_date_select">No date selected.</string>
+    <string name="log_button">Log for Selected Date</string>
+
+
 
     <!-- Profile screen -->
     <string name="profile_screen_adjust_prompt">adjust settings and preferences here</string>
@@ -72,33 +117,46 @@
     <string name="profile_screen_notification_link">Notifications</string>
     <string name="profile_screen_new_task_dialog_title">Add New Task</string>
     <string name="profile_screen_edit_task_dialog_title">Edit Task</string>
+    <string name="delete_task">Delete task: </string>
+    <string name="delete_positive">Delete</string>
+    <string name="delete_negative">Cancel</string>
+    <string name="description_empty">Description cannot be empty</string>
+    <string name="submit">Submit</string>
+    <string name="enter_description">Enter description</string>
 
     <!-- Notification settings screen -->
+    <string name="notification">Notifications</string>
+    <string name="notification_set_time">Daily notification time set to:</string>
+    <string name="notification_test">Test Notification</string>
     <string name="notification_setting_screen_title">Sleep Settings</string>
     <string name="notification_setting_screen_toggle_prompt">Toggle notifications</string>
     <string name="notification_setting_screen_check_in_Prompt">Daily check-in time</string>
 
     <!-- Log screen -->
     <string name="log_screen_title">Check In</string>
-    <string name="log_screen_feeling_prompt">How are you feeling today?</string>
-    <string name="log_screen_sleep_prompt">How well did you sleep?</string>
+    <string name="log_screen_feeling_prompt">How do you feeling today?</string>
+    <string name="log_screen_sleep_prompt">How many hours did you sleep?</string>
     <string name="log_screen_drink_prompt">How much water did you drink?</string>
     <string name="log_screen_task_prompt">What did you get done?</string>
     <string name="log_screen_inspiration">Keep it up! You\'re dong great!</string>
     <string name="log_screen_continue_button">Continue button</string>
-    <string name="log_screen_do_later_button">do it later</string>
+    <string name="log_updated">Log has been updated!</string>
+    <string name="log_added">Log has been added!</string>
+    <string name="update_log_button">Update Log</string>
+    <string name="save_log_button">Save Log</string>
+    <string name="do_it_later">Do it later</string>
+    <string name="check_in_postponed">Check-in postponed</string>
 
     <!-- Quotes -->
     <!-- Feel free to edit them, or add your favorites -->
     <string-array name="quotes">
+        <item>Be the change that you wish to see in the world.</item>
         <item>Success is not final, failure is not fatal: It is the courage to continue that counts.</item>
-        <item>Success is the sum of small efforts, repeated day in and day out.</item>
-        <item>The future depends on what you do today.</item>
-        <item>Consistency is what transforms average into excellence.</item>
-        <item>Don\'t watch the clock; do what it does. Keep going.</item>
-        <item>You don\'t have to be great to start, but you have to start to be great.</item>
-        <item>Success isn\'t just about what you accomplish in your life, it\'s about what you inspire others to do.</item>
-        <item>Dream big, start small, act now.</item>
+        <item>Don\'t sit down and wait for the opportunities to come. Get up and make them.</item>
+        <item>The bad news is time flies. The good news is you\'re the pilot.</item>
+        <item>A person who never made a mistake never tried anything new.</item>
+        <item>Happiness is not by chance, but by choice.</item>
+        <item>I never dreamed about success. I worked for it.</item>
     </string-array>
 
 </resources>

@@ -313,15 +313,15 @@ fun TaskItem(
                     ) {
                         IconButton(onClick = {
                             val builder = AlertDialog.Builder(context)
-                            builder.setMessage("Delete task: \"${task.description}\"?")
+                            builder.setMessage("${R.string.delete_task} \"${task.description}\"?")
                                 .setCancelable(false)
-                                .setPositiveButton("Delete") { dialog, _ ->
+                                .setPositiveButton(R.string.delete_positive) { dialog, _ ->
                                     profileViewModel.deleteTask(task)
                                     Toast.makeText(context, "Deleted task: \"${task.description}\"", Toast.LENGTH_SHORT).show()
                                     dialog.dismiss()
                                     navController.navigate("Profile")
                                 }
-                                .setNegativeButton("Cancel") { dialog, _ ->
+                                .setNegativeButton(R.string.delete_negative) { dialog, _ ->
                                     dialog.dismiss()
                                 }
                             val alert = builder.create()
@@ -391,17 +391,19 @@ fun DescriptionDialog(initialDesc: String, onDismiss: () -> Unit, onSubmit: (Str
         },
 
         confirmButton = {
+            val errorMsg = stringResource(id = R.string.description_empty)
             Button(
+                
                 onClick = {
                     if (taskDescription.trim().isEmpty()) {
-                        errorMessage = "Description cannot be empty"
+                        errorMessage = errorMsg
                     } else {
                         errorMessage = ""
                         onSubmit(taskDescription.trim())
                     }
                 }
             ) {
-                Text("Submit")
+                Text(stringResource(id = R.string.submit))
             }
         }
     )
@@ -419,7 +421,7 @@ fun DescriptionBox(input: String, onInputChange: (String) -> Unit) {
         OutlinedTextField(
             value = input,
             onValueChange = onInputChange,
-            label = { Text("Enter description") },
+            label = { Text(stringResource(id = R.string.enter_description)) },
             modifier = Modifier
                 .weight(1f)
                 .heightIn(min = 56.dp, max = 72.dp),
