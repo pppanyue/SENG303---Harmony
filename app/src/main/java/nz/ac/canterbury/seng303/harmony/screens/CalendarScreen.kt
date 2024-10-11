@@ -1,5 +1,6 @@
 package nz.ac.canterbury.seng303.harmony.screens
 
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,6 +11,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material.icons.sharp.Share
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -205,14 +207,59 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                         Text("Delete Log")
                     }
 
-                    // Update button for the existing log
-                    Button(
-                        onClick = { navController.navigate("LogDay/$date") },
+                    Row(
                         modifier = Modifier.fillMaxWidth(),
-                        colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary)
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Update Log for Selected Date")
+                        // Update button for the existing log
+                        Button(
+                            onClick = { navController.navigate("LogDay/$date") },
+                            modifier = Modifier.weight(1f),
+                            colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary)
+                        ) {
+                            Text("Update Log for Selected Date")
+                        }
+                        Spacer(modifier = Modifier.height(8.dp))
+                        // share log button
+                        IconButton(
+                            onClick = {
+                                selectedLog.let { log ->
+                                    val formattedDate = log.getFormattedDate()
+
+                                    val tasksInfo = log.tasks.joinToString("\n") { task ->
+                                        "• ${task.description}: ${if (task.isDone) "Completed" else "Incomplete"}"
+                                    }
+
+                                    val shareString = """
+                                        |Daily Log - $formattedDate
+                                        |Feeling: ${log.feeling}
+                                        |Sleep Duration: ${context.getString(log.sleepDuration.displayNameResId)}
+                                        |Drink Amount: ${context.getString(log.drinkAmount.displayNameResId)}
+                                        |Tasks:
+                                        |$tasksInfo
+                                    """.trimMargin()
+
+                                    val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                                        type = "text/plain"
+                                        putExtra(Intent.EXTRA_TEXT, shareString)
+                                    }
+                                    val chooserIntent =
+                                        Intent.createChooser(shareIntent, "Share Daily Log Using")
+                                    context.startActivity(chooserIntent)
+                                }
+
+                            }
+                        ) {
+                            Icon(
+                                modifier = Modifier.size(32.dp),
+                                imageVector = Icons.Sharp.Share,
+                                contentDescription = "Share"
+                            )
+                        }
                     }
+
+
                 }
             } ?: run {
                 // No log for selected date, show button to create a new log
