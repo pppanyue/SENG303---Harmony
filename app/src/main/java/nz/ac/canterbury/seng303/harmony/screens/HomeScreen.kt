@@ -47,6 +47,7 @@ import nz.ac.canterbury.seng303.harmony.models.SleepDuration
 import nz.ac.canterbury.seng303.harmony.viewmodel.DailyLogViewModel
 import nz.ac.canterbury.seng303.harmony.viewmodel.ProfileViewModel
 import java.time.LocalDate
+import java.time.ZoneId
 import kotlin.random.Random
 
 val quotes = listOf(
@@ -214,12 +215,17 @@ fun HomeScreen(navController: NavController, profile: Profile, dailyLogViewModel
     Navigation(navController = navController, 0)
 }
 
-fun waterDrunkPerWeek(dailyLogs: List<DailyLog>, profile: Profile): Int {
+fun waterDrunkPerWeek(dailyLogs: List<DailyLog>): Int {
     val today = LocalDate.now()
     val sevenDaysAgo = today.minusDays(7)
 
-    // Filter logs from the last 7 days
-    val lastSevenDaysLogs = dailyLogs.filter { it.date.isAfter(sevenDaysAgo) || it.date.isEqual(sevenDaysAgo) }
+    // Filter the logs for the last 7 days
+    val sevenDaysAgoMillis = sevenDaysAgo.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+
+    // Filter the daily logs for the last seven days
+    val lastSevenDaysLogs = dailyLogs.filter {
+        it.date >= sevenDaysAgoMillis // Compare as milliseconds
+    }
 
     // Sum the total amount of water drunk over the last week
     val totalWaterLiters = lastSevenDaysLogs.sumOf { log ->
@@ -251,7 +257,7 @@ fun WaterBoxContent(profile: Profile, allLogs: List<DailyLog>) {
         )
 
         Text(
-            text = waterDrunkPerWeek(allLogs, profile).toString(),
+            text = waterDrunkPerWeek(allLogs).toString(),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
             color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -325,8 +331,12 @@ fun sleepDurationAboveTarget(dailyLogs: List<DailyLog>, profile: Profile): Int {
     val sevenDaysAgo = today.minusDays(7)
 
     // Filter the logs for the last 7 days
-    val lastSevenDaysLogs = dailyLogs.filter { it.date.isAfter(sevenDaysAgo) || it.date.isEqual(sevenDaysAgo) }
+    val sevenDaysAgoMillis = sevenDaysAgo.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
 
+    // Filter the daily logs for the last seven days
+    val lastSevenDaysLogs = dailyLogs.filter {
+        it.date >= sevenDaysAgoMillis // Compare as milliseconds
+    }
     // Count the number of times the logged sleep duration was greater than the target
     val countAboveTarget = lastSevenDaysLogs.count { log -> isAboveTarget(log.sleepDuration, profile.targetSleepDuration) }
 
@@ -434,7 +444,9 @@ fun WeekFeelingDisplay(dailyLogs: List<DailyLog>) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         for (day in lastSevenDays) {
-            val logForDay = dailyLogs.find { it.date.isEqual(day) }
+            val logForDay = dailyLogs.find {
+                it.date == day.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+            }
 
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally
