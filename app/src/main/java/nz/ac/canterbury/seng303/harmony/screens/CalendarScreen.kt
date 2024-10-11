@@ -175,11 +175,11 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                         .padding(16.dp)
                 ) {
                     Text(
-                        text = "${context.getString(R.string.selected_date)} ${date.format(DateTimeFormatter.ofPattern("dd MMMM yyyy"))}",
+                        text = "Selected date: ${date.format(DateTimeFormatter.ofPattern("dd MMMM yyyy"))}",
                         style = MaterialTheme.typography.bodyLarge)
-                    Text(text = "${context.getString(R.string.feeling)} ${log.feeling.emoji} ${log.feeling.name}", style = MaterialTheme.typography.bodyLarge)
-                    Text(text = "${context.getString(R.string.sleep_duration)} ${SleepDuration.getDisplayName(context, log.sleepDuration.value)}")
-                    Text(text = "${context.getString(R.string.water_intake)} ${DrinkAmount.getDisplayName(context, log.drinkAmount.value)}")
+                    Text(text = "Feeling: ${log.feeling.emoji} ${log.feeling.name}", style = MaterialTheme.typography.bodyLarge)
+                    Text(text = "Sleep duration: ${SleepDuration.getDisplayName(context, log.sleepDuration.value)}")
+                    Text(text = "Water intake: ${DrinkAmount.getDisplayName(context, log.drinkAmount.value)}")
 
                     if (log.tasks.isNotEmpty()) {
                         Text(text = "Tasks:", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 4.dp))
@@ -245,11 +245,11 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                                     }
 
                                     val shareString = """
-                                        |${context.getString(R.string.daily_log)} $formattedDate
-                                        |${context.getString(R.string.feeling)} ${log.feeling}
-                                        |${context.getString(R.string.sleep_duration)} ${context.getString(log.sleepDuration.displayNameResId)}
-                                        |${context.getString(R.string.water_intake)} ${context.getString(log.drinkAmount.displayNameResId)}
-                                        |${context.getString(R.string.tasks)}
+                                        |Selected date: $formattedDate
+                                        |Feeling:  ${log.feeling}
+                                        |Sleep duration: ${context.getString(log.sleepDuration.displayNameResId)}
+                                        |Water intake: ${context.getString(log.drinkAmount.displayNameResId)}
+                                        |Tasks:
                                         |$tasksInfo
                                     """.trimMargin()
 
