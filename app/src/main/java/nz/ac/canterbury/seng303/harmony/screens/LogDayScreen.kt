@@ -24,7 +24,6 @@ import kotlinx.coroutines.launch
 import nz.ac.canterbury.seng303.harmony.R
 import nz.ac.canterbury.seng303.harmony.viewmodel.DailyLogViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LogDayScreen(navController: NavController,
                  dailyLogViewModel: DailyLogViewModel,
