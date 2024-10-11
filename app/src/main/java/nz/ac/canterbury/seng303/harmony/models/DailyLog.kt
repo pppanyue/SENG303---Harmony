@@ -23,40 +23,6 @@ data class DailyLog(
                    tasks: List<Task>): DailyLog {
             return DailyLog(id, date, feeling, sleepDuration, drinkAmount, tasks)
         }
-
-        fun getSampleLogs(): List<DailyLog> {
-            val oneDayInMillis = 24 * 60 * 60 * 1000
-            val todayInMillis = LocalDate.now().atStartOfDay()
-                .atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-
-            val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-
-            Log.w("DAILYLOG", "Local Date Now:"
-                    + dateFormat.format(System.currentTimeMillis())
-            )
-
-            return listOf(
-                DailyLog(
-                    id = 1,
-                    date = todayInMillis - oneDayInMillis,
-                    feeling = Feeling.HAPPY,
-                    sleepDuration = SleepDuration.SIX_TO_EIGHT_HOURS,
-                    drinkAmount = DrinkAmount.TWO_LITERS,
-                    tasks = listOf(Task("Go for a walk", true))
-                ),
-                DailyLog(
-                    id = 2,
-                    date = todayInMillis - 2 * oneDayInMillis,
-                    feeling = Feeling.GLOOMY,
-                    sleepDuration = SleepDuration.SIX_TO_EIGHT_HOURS,
-                    drinkAmount = DrinkAmount.TWO_LITERS,
-                    tasks = listOf(
-                        Task("Finish the assignment!", false),
-                        Task("Do the lab!", true)
-                    )
-                )
-            )
-        }
     }
 
     fun getFormattedDate(): String{
