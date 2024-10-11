@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.navigation.Navigation
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import nz.ac.canterbury.seng303.harmony.R
@@ -296,7 +297,7 @@ fun LogDayScreen(navController: NavController,
                         Toast
                             .makeText(context, "Check-in postponed", Toast.LENGTH_SHORT)
                             .show()
-                        navController.popBackStack()
+                        navController.navigate("Home")
                     }
             )
         }

@@ -18,11 +18,18 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -75,7 +82,8 @@ class MainActivity : ComponentActivity() {
 
         // launch permission request if necessary
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-            != PackageManager.PERMISSION_GRANTED) {
+            != PackageManager.PERMISSION_GRANTED
+        ) {
             requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
 
@@ -109,75 +117,119 @@ class MainActivity : ComponentActivity() {
             HarmonyTheme {
                 val navController = rememberNavController()
                 val profile by profileViewModel.profile.collectAsState()
+                val allLogs by dailyLogViewModel.allLogs.collectAsState(initial = emptyList())
+                val today = LocalDate.now()
+
+                var isLoading by remember { mutableStateOf(true) }
 
                 // When the user's last logged in date was not today, then reset the tasks to not done
                 if (profile != null) {
                     if (profile!!.lastLogin != LocalDate.now()) {
-                        profile!!.targetTasks.forEach {
-                            task -> if (task.isDone) task.isDone = false
+                        profile!!.targetTasks.forEach { task ->
+                            if (task.isDone) task.isDone = false
                         }
                     }
 
                     profile!!.lastLogin = LocalDate.now()
                 }
 
-                // If a profile exists, it leads to the home page. Otherwise it leads to the Get Started screen
-                val startDestination = if (profile == null) {
-                    "GetStarted"
-                } else {
-                    "Home"
+                LaunchedEffect(profile, allLogs) {
+                    if (profile != null && allLogs.isNotEmpty()) {
+                        isLoading = false
+                    }
                 }
-                Scaffold {
 
-                    Box(modifier = Modifier.padding(it)) {
 
-                        NavHost(navController = navController, startDestination = startDestination) {
-                            composable("GetStarted") {
-                                StartScreen(navController = navController)
-                            }
+                val logForTodayExists =
+                    allLogs.any { it.date == dailyLogViewModel.convertLocalDateToLong(today) }
 
-                            composable("Register") {
-                                RegisterScreen(navController = navController,
-                                    createProfileFn = {name, targetSleepDuration, tasks ->
-                                        profileViewModel.createProfile(name, targetSleepDuration, tasks)
-                                    },)
-                            }
+                if (isLoading) {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        CircularProgressIndicator()
+                    }
+                } else {
+                    // Determine start destination
+                    val startDestination = when {
+                        profile == null -> "GetStarted" // No profile exists, navigate to the registration process
+                        !logForTodayExists -> "LogDay" // Profile exists, but no log for today
+                        else -> "Home" // Profile exists and log for today exists
+                    }
+                    Scaffold {
 
-                            composable("Home") {
-                                HomeScreen(navController = navController)
-                            }
-                            composable("Calendar"){
-                                CalendarScreen(navController = navController, dailyLogViewModel = dailyLogViewModel)
-                            }
-                            composable("Profile"){
-                                profile?.let { prof ->
-                                    ProfileScreen(navController = navController,
-                                        prof,
-                                        profileViewModel
+                        Box(modifier = Modifier.padding(it)) {
+
+                            NavHost(
+                                navController = navController,
+                                startDestination = startDestination
+                            ) {
+                                composable("GetStarted") {
+                                    StartScreen(navController = navController)
+                                }
+
+                                composable("Register") {
+                                    RegisterScreen(
+                                        navController = navController,
+                                        createProfileFn = { name, targetSleepDuration, tasks ->
+                                            profileViewModel.createProfile(
+                                                name,
+                                                targetSleepDuration,
+                                                tasks
+                                            )
+                                        },
                                     )
                                 }
-                            }
-                            composable(
-                                "LogDay/{selectedDate}",
-                                arguments = listOf(navArgument("selectedDate") {
-                                    type = NavType.StringType // Pass date as string
-                                })
-                            ) { backStackEntry ->
-                                // Convert the string date back to LocalDate
-                                val date = LocalDate.parse(backStackEntry.arguments?.getString("selectedDate"))
-                                LogDayScreen(navController = navController, dailyLogViewModel = dailyLogViewModel
-                                    , profileViewModel = profileViewModel, selectedDate = date)
-                            }
-                            composable("LogDay") {
-                                // Log for today's date if no date is passed
-                                LogDayScreen(navController = navController, dailyLogViewModel = dailyLogViewModel
-                                    , profileViewModel = profileViewModel)
-                            }
-                            composable("NotificationSettings") {
-                                NotificationSettingsScreen(
-                                    navController = navController,
-                                    systemViewModel = systemViewModel
-                                )
+
+                                composable("Home") {
+                                    HomeScreen(navController = navController)
+                                }
+                                composable("Calendar") {
+                                    CalendarScreen(
+                                        navController = navController,
+                                        dailyLogViewModel = dailyLogViewModel
+                                    )
+                                }
+                                composable("Profile") {
+                                    profile?.let { prof ->
+                                        ProfileScreen(
+                                            navController = navController,
+                                            prof,
+                                            profileViewModel
+                                        )
+                                    }
+                                }
+                                composable(
+                                    "LogDay/{selectedDate}",
+                                    arguments = listOf(navArgument("selectedDate") {
+                                        type = NavType.StringType // Pass date as string
+                                    })
+                                ) { backStackEntry ->
+                                    // Convert the string date back to LocalDate
+                                    val date =
+                                        LocalDate.parse(backStackEntry.arguments?.getString("selectedDate"))
+                                    LogDayScreen(
+                                        navController = navController,
+                                        dailyLogViewModel = dailyLogViewModel,
+                                        profileViewModel = profileViewModel,
+                                        selectedDate = date
+                                    )
+                                }
+                                composable("LogDay") {
+                                    // Log for today's date if no date is passed
+                                    LogDayScreen(
+                                        navController = navController,
+                                        dailyLogViewModel = dailyLogViewModel,
+                                        profileViewModel = profileViewModel
+                                    )
+                                }
+                                composable("NotificationSettings") {
+                                    NotificationSettingsScreen(
+                                        navController = navController,
+                                        systemViewModel = systemViewModel
+                                    )
+                                }
                             }
                         }
                     }
@@ -185,8 +237,7 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
-
-    // create a notification channel. ref: https://developer.android.com/develop/ui/views/notifications/channels
+        // create a notification channel. ref: https://developer.android.com/develop/ui/views/notifications/channels
     private fun createNotificationChannel() {
         val channel = NotificationChannel(
             "daily_notifications",
