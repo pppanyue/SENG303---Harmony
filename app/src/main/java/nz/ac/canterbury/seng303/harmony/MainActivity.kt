@@ -120,7 +120,7 @@ class MainActivity : ComponentActivity() {
                 val allLogs by dailyLogViewModel.allLogs.collectAsState(initial = emptyList())
                 val today = LocalDate.now()
 
-                var isLoading by remember { mutableStateOf(true) }
+                var isLoading by remember { mutableStateOf(profile != null) }
 
                 // When the user's last logged in date was not today, then reset the tasks to not done
                 if (profile != null) {
