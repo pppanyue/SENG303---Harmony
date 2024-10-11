@@ -41,6 +41,7 @@ fun LogDayScreen(navController: NavController,
                  selectedDate: LocalDate? = null) {
 
     val context = LocalContext.current
+    val currProfile by profileViewModel.profile.collectAsState()
 
     val logDate = selectedDate ?: LocalDate.now()
 
@@ -227,6 +228,7 @@ fun LogDayScreen(navController: NavController,
                         isTaskSelected = currentLog?.tasks!![index].isDone, // Check if the task is selected
                         onTaskSelect = {
                             currentLog?.tasks!![index].isDone = !currentLog?.tasks!![index].isDone
+                            currProfile?.targetTasks!![index].isDone = !currProfile?.targetTasks!![index].isDone
                         }
                     )
                 }
@@ -257,9 +259,6 @@ fun LogDayScreen(navController: NavController,
                             drinkAmount = drinkAmountEnum,
                             tasks = currentLog!!.tasks
                         )
-                        if (existingLog != null) {
-
-                        }
 
                     }
 
@@ -274,6 +273,11 @@ fun LogDayScreen(navController: NavController,
                         Toast
                             .makeText(context, "Log has been added!", Toast.LENGTH_SHORT)
                             .show()
+                    }
+
+                    // Update the profile object
+                    currProfile?.let { prof ->
+                        profileViewModel.updateProfile(prof.id, prof)
                     }
 
                     navController.popBackStack() // Navigate back after saving or updating
