@@ -51,6 +51,7 @@ import nz.ac.canterbury.seng303.harmony.viewmodel.ProfileViewModel
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlin.random.Random
+import kotlin.text.Typography.quote
 
 
 
@@ -126,7 +127,7 @@ fun HomeScreen(navController: NavController, profile: Profile, dailyLogViewModel
                     .background(MaterialTheme.colorScheme.primary),
                 contentAlignment = Alignment.Center
             ) {
-                TasksBoxContent(profile)
+                TasksBoxContent(profile, allLogs, dailyLogViewModel)
             }
 
             Spacer(modifier = Modifier.width(16.dp))
@@ -272,14 +273,23 @@ fun WaterBoxContent(allLogs: List<DailyLog>) {
 }
 
 @Composable
-fun TasksBoxContent(profile: Profile,) {
-    val numCompleted = profile.targetTasks.count { it.isDone }
-    val quote = when {
-        numCompleted == 0 -> "The first step is often the hardest"
-        numCompleted > 0 && numCompleted < profile.targetTasks.size -> "Keep going!"
-        numCompleted == profile.targetTasks.size -> "You did it!"
-        else -> ""
+fun TasksBoxContent(profile: Profile, allLogs: List<DailyLog>, dailyLogViewModel: DailyLogViewModel) {
+
+    val today = LocalDate.now()
+    val todaysLog = allLogs.find { it.date == dailyLogViewModel.convertLocalDateToLong(today) }
+
+    var numCompleted = 0
+    var quote = ""
+    if (todaysLog != null) {
+        numCompleted = todaysLog.tasks.count { it.isDone }
+        quote = when {
+            numCompleted == 0 -> "The first step is often the hardest"
+            numCompleted > 0 && numCompleted < todaysLog.tasks.size -> "Keep going!"
+            numCompleted == todaysLog.tasks.size -> "You did it!"
+            else -> ""
+        }
     }
+
 
    Column(
        modifier = Modifier
