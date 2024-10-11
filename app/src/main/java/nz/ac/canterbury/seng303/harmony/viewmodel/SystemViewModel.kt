@@ -103,18 +103,7 @@ class SystemViewModel(private val appSettingsStorage: Storage<AppSetting>, priva
                 .collect {
                     Log.d("SYSTEM_VIEWMODEL", "Default settings inserted successfully")
                     _appSettings.emit(AppSetting.getDefaultSettings())
-                }
-
-            // insert sample logs on the first launch
-            Log.d("SYSTEM_VIEWMODEL", "Inserting sample daily logs...")
-            dailyLogStorage.insertAll(DailyLog.getSampleLogs())
-                .catch { Log.e("SYSTEM_VIEWMODEL", it.toString()) }
-                .collect {
-                    Log.d("SYSTEM_VIEWMODEL", "Default logs inserted successfully")
-                    // Check if logs are inserted after settings
-                    val logs = dailyLogStorage.getAll().first()
-                    Log.i("SYSTEM_VIEWMODEL", "Logs after insertion: $logs")
-                }
+            }
         }
     }
 
