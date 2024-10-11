@@ -241,7 +241,7 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
                                     val formattedDate = log.getFormattedDate()
 
                                     val tasksInfo = log.tasks.joinToString("\n") { task ->
-                                        "• ${task.description}: ${if (task.isDone) R.string.completed else R.string.in_completed}"
+                                        "• ${task.description}: ${if (task.isDone) "Completed" else "Incompleted"}"
                                     }
 
                                     val shareString = """
