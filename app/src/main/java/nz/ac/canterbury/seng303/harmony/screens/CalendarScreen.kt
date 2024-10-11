@@ -43,7 +43,7 @@ fun CalendarScreen(navController: NavController, dailyLogViewModel: DailyLogView
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(16.dp).background(MaterialTheme.colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // Month Navigation Row
